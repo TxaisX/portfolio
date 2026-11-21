@@ -1,0 +1,2801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PG&amp;E: The Regulated Turnaround | 10-K Dashboard</title>
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  --bg:#080A0D;
+  --panel:#0F1318;
+  --panel2:#141920;
+  --panel3:#10151B;
+  --line:#1C232D;
+  --line2:#28323F;
+  --text:#E7EBF1;
+  --muted:#7E8A9C;
+  --muted2:#5A6474;
+  --green:#00A4DF;
+  --green-soft:rgba(0,164,223,.13);
+  --cyan:#5FCBE8;
+  --violet:#8AB4D8;
+  --amber:#FBBB36;
+  --red:#EF4444;
+  --radius:14px;
+  --mono:'Cascadia Mono','Consolas','SF Mono',monospace;
+  --sans:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:rgba(0,164,223,.28)}
+a{color:inherit;text-decoration:none}
+
+/* ============================ SHELL ============================ */
+.app{display:grid;grid-template-columns:236px 1fr;height:100vh;overflow:hidden}
+
+/* ---------- rail ---------- */
+.rail{
+  background:linear-gradient(180deg,#0C1014 0%,#080A0D 100%);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px 14px 16px;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 22px}
+.brand-mark{
+  width:32px;height:32px;border-radius:8px;background:var(--green);
+  display:grid;place-items:center;flex:0 0 auto;
+  box-shadow:0 0 0 1px rgba(0,164,223,.35),0 8px 24px -8px rgba(0,164,223,.55);
+}
+.brand-mark svg{width:18px;height:18px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-size:14px;letter-spacing:.02em}
+.brand-txt span{font-size:10px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+
+.nav{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.nav-label{
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);
+  padding:14px 10px 8px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;
+  color:#9AA6B6;cursor:pointer;font-size:12.5px;font-weight:500;
+  border-left:2px solid transparent;transition:background .15s,color .15s;
+  user-select:none;
+}
+.nav-item:hover{background:rgba(255,255,255,.035);color:#D7DEE8}
+.nav-item.active{background:var(--green-soft);color:#9BDDF5;border-left-color:var(--green)}
+.nav-item .ic{width:14px;height:14px;flex:0 0 14px;opacity:.85}
+.nav-item .n{margin-left:auto;font-size:10px;color:var(--muted2);font-family:var(--mono)}
+.nav-item.active .n{color:var(--green)}
+
+.rail-foot{margin-top:auto;padding:14px 10px 0;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted2);line-height:1.6}
+.rail-foot b{color:var(--muted);font-weight:600;display:block;font-size:11px}
+
+/* ---------- main ---------- */
+main{overflow-y:auto;overflow-x:hidden;position:relative}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  display:flex;align-items:center;gap:18px;
+  padding:16px 28px;background:rgba(8,10,13,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+}
+.tb-left{min-width:0}
+#page-title{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0}
+#page-sub{font-size:11.5px;color:var(--muted);margin:1px 0 0}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--panel);font-size:11px;color:var(--muted);
+  white-space:nowrap;
+}
+.pill b{color:var(--text);font-weight:600}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(0,164,223,.16)}
+
+/* ---------- pages ---------- */
+.page{display:none;padding:26px 28px 64px;max-width:1560px}
+.page.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.grid>*{min-width:0}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}
+.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.c9{grid-column:span 9}.c12{grid-column:span 12}
+@media(max-width:1240px){
+  .c3{grid-column:span 6}.c4{grid-column:span 6}.c5{grid-column:span 12}
+  .c7{grid-column:span 12}.c8{grid-column:span 12}.c9{grid-column:span 12}
+}
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .rail{display:none}
+  .page{padding:18px 16px 60px}
+  .c3,.c4,.c6{grid-column:span 12}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:
+    radial-gradient(1100px 320px at 8% -10%,rgba(0,164,223,.16),transparent 60%),
+    radial-gradient(700px 260px at 100% 0%,rgba(95,203,232,.08),transparent 65%),
+    linear-gradient(180deg,#0E1319,#0B0F14);
+  padding:26px 28px;margin-bottom:16px;
+}
+.hero:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:64px 100%;opacity:.35;mask-image:linear-gradient(90deg,#000,transparent 42%);
+}
+.hero-top{display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:600;margin-bottom:8px}
+.hero h1{margin:0;font-size:clamp(26px,3.4vw,42px);line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{margin:10px 0 0;max-width:640px;color:#9FAABB;font-size:13px;line-height:1.65}
+.hero-stats{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap;padding-left:16px}
+@media(max-width:1580px){
+  .hero-stats{margin-left:0;padding-left:0;margin-top:22px;gap:34px}
+  .hero-stats>div{min-width:0}
+}
+.hstat{min-width:96px}
+.hstat .l{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.hstat .v{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-top:3px}
+.hstat .s{font-size:10.5px;color:var(--muted)}
+.up{color:#10B981}.down{color:#F87171}.flat{color:var(--muted)}
+
+/* ---------- cards ---------- */
+.card{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 14px;position:relative;min-width:0;
+}
+.card-h{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.card-h h3{font-size:12.5px;font-weight:600;margin:0;letter-spacing:.01em}
+.card-h .cm{margin-left:auto;font-size:10px;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase}
+.card-note{font-size:11px;color:var(--muted2);margin:10px 0 0;line-height:1.5}
+
+/* ---------- kpi ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:1240px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:12px;padding:14px 15px 10px;min-width:0;
+  position:relative;overflow:hidden;
+}
+.kpi.accent{border-color:rgba(0,164,223,.28);background:linear-gradient(180deg,rgba(0,164,223,.07),var(--panel))}
+.kpi-label{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value{font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.025em;margin-top:5px;line-height:1.1}
+.kpi-delta{font-size:11px;font-weight:600;margin-top:2px}
+.kpi-sub{font-size:10.5px;color:var(--muted);margin-top:1px}
+.kpi-spark{margin-top:8px;height:26px}
+
+/* ---------- charts ---------- */
+.chart-host{width:100%;position:relative}
+.chart-svg{display:block;overflow:visible}
+.gl{stroke:#1A212B;stroke-width:1}
+.axis{fill:#7C8797;font-size:10.5px;font-family:var(--sans)}
+.axis.strong{fill:#9DA9B8;font-weight:600}
+.endlabel{font-size:11px;font-weight:600;font-family:var(--mono)}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.bar-h{animation:growx .6s cubic-bezier(.22,1,.36,1) both;transform-box:fill-box;transform-origin:left}
+@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted)}
+.legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+/* ---------- table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{
+  text-align:left;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--muted2);font-weight:600;padding:0 0 9px;border-bottom:1px solid var(--line);
+}
+.tbl td{padding:8px 0;border-bottom:1px solid rgba(28,35,45,.7);color:#B9C3D0}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .r{text-align:right}
+.tbl .num{font-family:var(--mono);font-size:11.5px;color:var(--text)}
+.tbl .strong{color:var(--text);font-weight:600}
+.tbl .chg{padding-right:26px}
+.spec-tbl{table-layout:fixed}
+.spec-tbl th:first-child,.spec-tbl td:first-child{width:30%}
+.spec-tbl th,.spec-tbl td{padding-left:16px}
+.spec-tbl th:first-child,.spec-tbl td:first-child{padding-left:0}
+.spec-tbl th{text-align:left}
+.tag{
+  display:inline-block;padding:2px 7px;border-radius:5px;font-size:9.5px;font-weight:600;
+  letter-spacing:.04em;text-transform:uppercase;background:rgba(255,255,255,.05);color:var(--muted);
+}
+.tag.up,.tag.good{background:rgba(16,185,129,.14);color:#34D399}
+.tag.down,.tag.bad{background:rgba(239,68,68,.14);color:#F87171}
+.tag.warn{background:rgba(251,187,54,.14);color:#FBBB36}
+.tag.info{background:rgba(95,203,232,.12);color:#8FD8E8}
+
+/* ---------- briefing ---------- */
+.brief{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid rgba(28,35,45,.7)}
+.brief:last-child{border-bottom:none}
+.brief-n{font-family:var(--mono);font-size:10px;color:var(--green);padding-top:2px;flex:0 0 18px}
+.brief-t{font-size:12.5px;font-weight:600;margin-bottom:2px}
+.brief-b{font-size:11.5px;color:#8E9AAA;line-height:1.55}
+
+/* ---------- deals ---------- */
+.deal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.deal{background:var(--panel3);border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+.deal-name{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.deal-val{font-size:19px;font-weight:600;margin:4px 0 3px;letter-spacing:-.02em;color:#9BDDF5}
+.deal-desc{font-size:10.5px;color:var(--muted);line-height:1.45}
+.deal-meta{font-size:9.5px;color:var(--muted2);margin-top:6px;font-family:var(--mono)}
+
+/* ---------- matrix ---------- */
+.matrix{display:grid;grid-template-columns:74px repeat(3,1fr);gap:6px}
+.mx-col{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);text-align:center;padding-bottom:2px}
+.mx-row{font-size:10px;color:var(--muted2);display:flex;align-items:center;justify-content:flex-end;padding-right:6px;text-transform:uppercase;letter-spacing:.06em}
+.mx-cell{border-radius:8px;padding:8px;min-height:74px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line)}
+.heat-0{background:rgba(239,68,68,.10);border-color:rgba(239,68,68,.24)}
+.heat-1{background:rgba(251,187,54,.08);border-color:rgba(251,187,54,.20)}
+.heat-2{background:rgba(255,255,255,.025)}
+.heat-3{background:rgba(0,164,223,.05);border-color:rgba(0,164,223,.14)}
+.heat-4{background:rgba(255,255,255,.015)}
+.mx-chip{
+  font-size:10px;padding:3px 7px;border-radius:5px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.06);color:#C9D2DE;line-height:1.35;
+}
+
+/* ---------- threats / risks ---------- */
+.threat{background:var(--panel3);border:1px solid var(--line);border-radius:10px;padding:12px 13px;margin-bottom:9px}
+.threat-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.threat-name{font-size:12px;font-weight:600}
+.threat-top .tag{margin-left:auto}
+.threat-body{font-size:11px;color:#8E9AAA;line-height:1.55}
+
+.risk-row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(28,35,45,.7)}
+.risk-row:last-child{border-bottom:none}
+.risk-sev{width:3px;border-radius:2px;align-self:stretch;flex:0 0 3px;min-height:34px}
+.risk-sev.high{background:var(--red)}
+.risk-sev.medium{background:var(--amber)}
+.risk-sev.low{background:var(--muted2)}
+.risk-main{flex:1;min-width:0}
+.risk-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.risk-ev{font-size:11px;color:#8E9AAA;line-height:1.5}
+.risk-hor{font-size:9.5px;color:var(--muted2);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding-top:2px}
+
+/* ---------- roadmap ---------- */
+.roadmap{display:flex;gap:0;overflow-x:auto;padding:8px 0 4px}
+.rm{position:relative;flex:1 0 132px;padding:0 10px 0 0;min-width:132px}
+.rm-dot{width:9px;height:9px;border-radius:50%;background:var(--muted2);margin-bottom:10px;position:relative;z-index:2}
+.rm.shipped .rm-dot{background:var(--green);box-shadow:0 0 0 4px rgba(0,164,223,.16)}
+.rm.announced .rm-dot{background:var(--amber);box-shadow:0 0 0 4px rgba(251,187,54,.14)}
+.rm.rumored .rm-dot{background:var(--muted2)}
+.roadmap{position:relative}
+.roadmap:before{content:'';position:absolute;left:4px;right:0;top:12px;height:1px;background:var(--line2)}
+.rm-year{font-family:var(--mono);font-size:10px;color:var(--muted2);letter-spacing:.05em}
+.rm-name{font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.25}
+.rm-meta{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.rm-status{font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px;color:var(--muted2)}
+.rm.shipped .rm-status{color:#10B981}
+.rm.announced .rm-status{color:var(--amber)}
+
+/* ---------- timeline ---------- */
+.tl{display:grid;grid-template-columns:88px 18px 1fr;gap:0;padding:0}
+.tl-date{font-family:var(--mono);font-size:10.5px;color:var(--muted2);padding:11px 0 11px;white-space:nowrap}
+.tl-rail{position:relative;display:flex;justify-content:center}
+.tl-rail:before{content:'';position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.tl-dot{width:7px;height:7px;border-radius:50%;background:var(--muted2);margin-top:15px;position:relative;z-index:2;box-shadow:0 0 0 3px var(--bg)}
+.tl.positive .tl-dot{background:var(--green)}
+.tl.negative .tl-dot{background:var(--red)}
+.tl.neutral .tl-dot{background:var(--muted2)}
+.tl-body{padding:10px 0 10px 10px;border-bottom:1px solid rgba(28,35,45,.6)}
+.tl:last-child .tl-body{border-bottom:none}
+.tl-head{font-size:12px;font-weight:500;line-height:1.45}
+.tl-cat{font-size:9.5px;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+.gov{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(28,35,45,.6)}
+.gov:last-child{border-bottom:none}
+.gov-date{font-family:var(--mono);font-size:10.5px;color:var(--green)}
+.gov-t{font-size:12px;font-weight:600}
+.gov-b{font-size:11px;color:#8E9AAA;line-height:1.5;margin-top:2px}
+.gov-cols{columns:2;column-gap:34px}
+.gov-cols .gov{break-inside:avoid;grid-template-columns:96px 1fr}
+.tl-cols{columns:2;column-gap:34px}
+.tl-cols .tl{break-inside:avoid;grid-template-columns:84px 18px 1fr}
+@media(max-width:1100px){
+  .gov-cols,.tl-cols{columns:1}
+}
+
+/* ---------- sources ---------- */
+.src-group{margin-bottom:18px}
+.src-h{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:8px;font-weight:600}
+.src{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0;font-size:11.5px;border-bottom:1px solid rgba(28,35,45,.5)}
+.src-n{color:#C3CCD8;line-height:1.4}
+.src-u{color:#6B7787;font-family:var(--mono);font-size:10px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.src-u:hover{color:var(--green);text-decoration:underline}
+.src-h em{font-style:normal;color:var(--muted2);margin-left:4px;font-size:9px}
+
+.footnote{font-size:10.5px;color:var(--muted2);margin:10px 0 0;line-height:1.55}
+
+/* ---------- mix legend ---------- */
+.mixrow{display:flex;align-items:center;gap:9px;font-size:11.5px;padding:7px 0;border-bottom:1px solid rgba(28,35,45,.6)}
+.mixrow:last-child{border-bottom:none}
+.mixrow i{width:8px;height:8px;border-radius:2px;flex:0 0 8px}
+.mixrow span{color:#9AA6B6}
+.mixrow b{margin-left:auto;font-family:var(--mono);font-size:11px;color:#E7EBF1}
+.mixrow em{font-style:normal;font-family:var(--mono);font-size:10px;color:var(--muted2);width:48px;text-align:right}
+
+/* ---------- circularity ---------- */
+.circ{padding:10px 0;border-bottom:1px solid rgba(28,35,45,.6)}
+.circ:last-child{border-bottom:none}
+.circ-top{display:flex;font-size:11.5px;color:#9AA6B6;margin-bottom:6px}
+.circ-top b{margin-left:auto;color:#E7EBF1;font-family:var(--mono);font-size:11.5px}
+.circ-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.05);overflow:hidden}
+.circ-bar span{display:block;height:100%;border-radius:3px}
+.circ-note{font-size:10px;color:var(--muted2);margin-top:5px;line-height:1.45}
+
+/* ---------- tooltip ---------- */
+#tip{
+  position:fixed;z-index:999;pointer-events:none;opacity:0;transform:translateY(4px);
+  transition:opacity .12s;background:#0A0D11;border:1px solid var(--line2);
+  border-radius:8px;padding:9px 11px;font-size:11px;min-width:130px;max-width:280px;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.85);
+}
+#tip.on{opacity:1;transform:none}
+.tt-h{font-weight:600;margin-bottom:5px;font-size:11px;color:#fff}
+.tr{display:flex;align-items:center;gap:7px;color:var(--muted);padding:1.5px 0}
+.tr i{width:7px;height:7px;border-radius:2px;display:inline-block;flex:0 0 7px}
+.tr b{margin-left:auto;color:#fff;font-family:var(--mono);font-size:10.5px}
+.tr.muted{font-size:10px}
+
+/* ---------- bottlenecks ---------- */
+.bn{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid rgba(28,35,45,.6);font-size:11.5px}
+.bn:last-child{border-bottom:none}
+.bn-dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px}
+.bn-dot.binding{background:var(--red)}
+.bn-dot.tight{background:var(--amber)}
+.bn-dot.adequate{background:var(--green)}
+.bn-name{color:#C3CCD8;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-status{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.bn-status.binding{color:#F87171}
+.bn-status.tight{color:#FBBB36}
+.bn-status.adequate{color:#10B981}
+
+/* ---------- street ---------- */
+.street{display:grid;grid-template-columns:repeat(4,1fr) 176px;gap:14px}
+@media(max-width:1200px){.street{grid-template-columns:repeat(2,1fr)}}
+.st-cell{background:var(--panel3);border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
+.st-l{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+.st-v{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.st-s{font-size:10px;color:var(--muted);line-height:1.45}
+.ratings{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:9px 0 7px;gap:2px}
+.ratings span{display:block;height:100%}
+
+/* ---------- capture mode (?capture=1) ---------- */
+html.capture, html.capture body{height:auto;overflow:visible}
+html.capture .app{height:auto;overflow:visible;grid-template-columns:236px 1fr}
+html.capture main{overflow:visible}
+html.capture .topbar{position:static}
+html.capture #sources{max-height:none;overflow:visible}
+
+/* ---------- threat board ---------- */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+@media(max-width:1100px){.board{grid-template-columns:1fr}}
+.board-col{background:var(--panel3);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.board-col.now{border-top:2px solid var(--red)}
+.board-col.soon{border-top:2px solid var(--amber)}
+.board-col.later{border-top:2px solid #3A4657}
+.board-h{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2);padding-bottom:2px}
+.board-h em{font-style:normal;font-family:var(--mono);color:#5A6474}
+.board-card{background:rgba(255,255,255,.018);border:1px solid rgba(38,46,58,.85);border-radius:9px;padding:10px 12px}
+.board-t{font-size:12.5px;font-weight:600;color:#E7EBF1;letter-spacing:-.01em;margin-bottom:5px}
+.board-b{font-size:11px;line-height:1.55;color:#93A0B1}
+
+/* ---------- reliability ---------- */
+.rel{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid rgba(28,35,45,.6)}
+.rel:last-child{border-bottom:none}
+.rel-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px;margin-top:5px}
+.rel-dot.high{background:var(--green)}
+.rel-dot.mid{background:var(--amber)}
+.rel-dot.low{background:var(--red)}
+.rel-dot.est{background:#8AB4D8}
+.rel-t{font-size:11.5px;font-weight:600;color:#DCE3EC;margin-bottom:3px}
+.rel-b{font-size:10.5px;line-height:1.5;color:var(--muted)}
+
+/* ---------- gaps ---------- */
+.gap{padding:9px 0;border-bottom:1px solid rgba(28,35,45,.6)}
+.gap:last-child{border-bottom:none}
+.gap-q{font-size:11.5px;font-weight:600;color:#DCE3EC;margin-bottom:3px}
+.gap-a{font-size:10.5px;line-height:1.5;color:var(--muted)}
+
+/* ---------- guide strip ---------- */
+.gs-cell{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid rgba(28,35,45,.8);font-size:11px}
+.gs-l{color:var(--muted2);letter-spacing:.02em}
+.gs-v{font-family:var(--mono);color:#DCE3EC;font-size:11.5px}
+
+.src-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.src-col{min-width:0}
+.src-group{margin-bottom:20px}
+
+/* ---------- scenario rows ---------- */
+.sc-row{display:grid;grid-template-columns:88px 1fr;gap:14px;padding:11px 0;border-top:1px solid rgba(28,35,45,.8)}
+.sc-row:first-child{border-top:none;padding-top:2px}
+.sc-badge{display:flex;flex-direction:column;gap:1px}
+.sc-badge span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted2)}
+.sc-badge b{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--green);letter-spacing:-.02em}
+.sc-row:nth-child(2) .sc-badge b{color:#5FCBE8}
+.sc-row:nth-child(3) .sc-badge b{color:#F04438}
+.sc-text{margin:0;font-size:11.5px;line-height:1.6;color:#8E9AAB}
+
+/* ---------- print ---------- */
+@media print{
+  .app{display:block;height:auto}
+  .rail,.topbar{display:none}
+  main{overflow:visible}
+  .page{display:block!important;page-break-after:always;max-width:none;padding:0 0 24px}
+  body{background:#fff;color:#000}
+  .card,.kpi,.hero{border-color:#ddd;background:#fff}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- ================= RAIL ================= -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="#0A0D12"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+      </div>
+      <div class="brand-txt">
+        <b>PG&amp;E</b>
+        <span>PCG &middot; 10-K</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-label">Report</div>
+      <div class="nav-item" data-page="overview">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Executive overview
+      </div>
+      <div class="nav-item" data-page="financials">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        Financials
+      </div>
+      <div class="nav-item" data-page="ratebase">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M6 21V9l6-6 6 6v12"/><path d="M10 21v-6h4v6"/></svg>
+        Rate base &amp; capital
+      </div>
+      <div class="nav-item" data-page="regulation">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6z"/><path d="M19 7l-3 7h6z"/><path d="M8 21h8"/></svg>
+        Regulation &amp; rate cases
+      </div>
+      <div class="nav-label">Analysis</div>
+      <div class="nav-item" data-page="competition">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/><path d="M3 12h18"/></svg>
+        Competition &amp; policy
+      </div>
+      <div class="nav-item" data-page="risk">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        Risk &amp; wildfire
+      </div>
+      <div class="nav-item" data-page="timeline">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        Timeline &amp; leadership
+      </div>
+      <div class="nav-item" data-page="sources">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Sources &amp; method
+      </div>
+    </nav>
+
+    <div class="rail-foot">
+      <b>Built from the FY2025 10-K</b>
+      Independent research. Not investment advice.<br>
+      <span id="asof"></span>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <div class="topbar">
+      <div class="tb-left">
+        <h1 id="page-title">Executive overview</h1>
+        <p id="page-sub"></p>
+      </div>
+      <div class="tb-right">
+        <span class="pill"><span class="dot-live"></span> FY2025 10-K</span>
+        <span class="pill">PCG <span id="hdr-price"></span></span>
+        <span class="pill">Mkt cap <b id="hdr-mc"></b></span>
+        <span class="pill">P/E <b id="hdr-pe"></b></span>
+      </div>
+    </div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="page active" id="page-overview">
+      <div class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-eyebrow" id="hero-eyebrow"></div>
+            <h1 id="hero-h1"></h1>
+            <p id="hero-lede"></p>
+          </div>
+          <div class="hero-stats" id="hero-stats"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="grid">
+        <div class="card c8">
+          <div class="card-h"><h3>Ten years of revenue</h3><span class="cm">US$B &middot; FY2016&ndash;FY2025</span></div>
+          <div class="chart-host" id="chart-revenue"></div>
+          <div class="legend">
+            <span><i style="background:#00A4DF"></i>Total operating revenue</span>
+            <span style="color:#5A6474">2023&ndash;2025 split into electric and gas in the Financials page</span>
+          </div>
+        </div>
+        <div class="card c4">
+          <div class="card-h"><h3>Where revenue comes from</h3><span class="cm">FY2025</span></div>
+          <div style="display:flex;justify-content:center;padding:4px 0 10px" id="chart-mix"></div>
+          <div id="mix-legend"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Five reads on the year</h3><span class="cm">What the filing actually says</span></div>
+          <div id="briefing"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINANCIALS ============ -->
+    <section class="page" id="page-financials">
+      <div class="kpi-grid" id="fin-kpis"></div>
+
+      <div class="grid">
+        <div class="card c12">
+          <div class="card-h"><h3>Revenue by line of business</h3><span class="cm">Stacked &middot; US$B &middot; FY2023&ndash;FY2025</span></div>
+          <div class="chart-host" id="chart-segments"></div>
+          <div class="legend">
+            <span><i style="background:#00A4DF"></i>Electric</span>
+            <span><i style="background:#FBBB36"></i>Natural gas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c6">
+          <div class="card-h"><h3>Operating margin</h3><span class="cm">Operating income &divide; revenue</span></div>
+          <div class="chart-host" id="chart-margin"></div>
+          <p class="card-note">The 2018 and 2019 collapse is the Camp fire liability. Margin recovered only after the bankruptcy, the securitisation and four years of rate increases.</p>
+        </div>
+        <div class="card c6">
+          <div class="card-h"><h3>Diluted earnings per share</h3><span class="cm">GAAP &middot; US$</span></div>
+          <div class="chart-host" id="chart-eps"></div>
+          <p class="card-note">Share count rose from 1.99B in 2022 to 2.20B in 2025. Earnings per share grew more slowly than net income because of it.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c6">
+          <div class="card-h"><h3>Cash generated vs. cash spent</h3><span class="cm">US$B &middot; FY2022&ndash;FY2025</span></div>
+          <div class="chart-host" id="chart-cash"></div>
+          <p class="card-note">Capital spending has exceeded operating cash flow in every year shown. The shortfall is borrowed or raised, which is why the balance sheet is the second story.</p>
+        </div>
+        <div class="card c6">
+          <div class="card-h"><h3>Balance sheet, year on year</h3><span class="cm">US$B &middot; FY2024 vs FY2025</span></div>
+          <div class="chart-host" id="chart-balance"></div>
+          <p class="card-note">Assets and debt grow together. That is the model working as designed, as long as the CPUC keeps letting the company earn on the additions.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Quality of earnings</h3><span class="cm">Six lines worth reading twice</span></div>
+          <div id="quality-table"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RATE BASE ============ -->
+    <section class="page" id="page-ratebase">
+      <div class="grid">
+        <div class="card c7">
+          <div class="card-h"><h3>Rate base is the earnings engine</h3><span class="cm">US$B &middot; CPUC-jurisdictional, weighted average</span></div>
+          <div class="chart-host" id="chart-ratebase"></div>
+          <div class="legend">
+            <span><i style="background:#00A4DF"></i>Requested weighted-average rate base</span>
+            <span><i style="background:#5A6474"></i>2026 as adopted</span>
+          </div>
+          <p class="card-note">2026 is adopted. 2027 through 2030 are what PG&amp;E asked for in the 2027 general rate case. The whole equity story is whether that line gets granted.</p>
+        </div>
+        <div class="card c5">
+          <div class="card-h"><h3>Revenue requirement</h3><span class="cm">US$B &middot; CPUC-jurisdictional</span></div>
+          <div class="chart-host" id="chart-revreq"></div>
+          <p class="card-note">The amount the CPUC would authorise the utility to collect. It rises 29% from 2026 to 2030 in the request, which is the number customer advocates will fight.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c7">
+          <div class="card-h"><h3>Capital plan</h3><span class="cm">US$B &middot; recorded and forecast</span></div>
+          <div class="chart-host" id="chart-capex"></div>
+          <p class="card-note">$73.5 billion of forecast spending from 2026 to 2030, against a company with a $30 billion market value. Almost all of it is financed.</p>
+        </div>
+        <div class="card c5">
+          <div class="card-h"><h3>The numbers behind the plan</h3><span class="cm">As disclosed</span></div>
+          <div id="capex-facts"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>What pays for it</h3><span class="cm">Load growth is the affordability argument</span></div>
+          <div id="load-growth"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REGULATION ============ -->
+    <section class="page" id="page-regulation">
+      <div class="card">
+        <div class="card-h"><h3>The regulatory calendar</h3><span class="cm">Every open proceeding that moves revenue</span></div>
+        <div id="reg-table"></div>
+        <p class="card-note">Status as disclosed in the FY2025 10-K. "Pending" means the CPUC has not decided, and the number shown is the ask, not the outcome.</p>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>How the money actually works</h3><span class="cm">Four mechanics</span></div>
+          <div id="reg-mechanics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPETITION ============ -->
+    <section class="page" id="page-competition">
+      <div class="card">
+        <div class="card-h"><h3>Who else can serve the customer</h3><span class="cm">Six ways volume leaves</span></div>
+        <div id="comp-table"></div>
+        <p class="card-note">PG&amp;E has a franchised monopoly on the wires. It does not have one on the kilowatt-hour, and that is where the margin is contested.</p>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Reading across</h3><span class="cm">Four conclusions</span></div>
+          <div id="comp-read"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RISK ============ -->
+    <section class="page" id="page-risk">
+      <div class="grid">
+        <div class="card c5">
+          <div class="card-h"><h3>The wildfire framework</h3><span class="cm">What protects the balance sheet</span></div>
+          <div id="wildfire-facts"></div>
+        </div>
+        <div class="card c7">
+          <div class="card-h"><h3>What has to be true</h3><span class="cm">Model &middot; implied share price</span></div>
+          <div class="chart-host" id="chart-scenarios"></div>
+          <p class="card-note" id="scenario-note"></p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Valuation sensitivity</h3><span class="cm">Model &middot; EPS &times; P/E</span></div>
+          <div id="sensitivity"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>The market</h3><span class="cm">Verified prices and computed ratios</span></div>
+          <div id="market-strip"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Risk register</h3><span class="cm">Ranked by what breaks the thesis</span></div>
+          <div id="risk-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="page" id="page-timeline">
+      <div class="grid">
+        <div class="card c12">
+          <div class="card-h"><h3>Share price</h3><span class="cm">Close &middot; US$ &middot; last twelve months</span></div>
+          <div class="chart-host" id="chart-price"></div>
+          <p class="card-note">The market's running verdict. The shares traded as high as $19.16 in the twelve months to 20 November 2026 and closed at $13.78.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>Who runs it</h3><span class="cm">Executive officers as of 11 February 2026</span></div>
+          <div id="gov-list" class="gov-cols"></div>
+          <p class="card-note">Titles and start dates are as disclosed in the 10-K. The utility chief executive role changed hands in January 2026.</p>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c12">
+          <div class="card-h"><h3>The events that set the price</h3><span class="cm">Dated &middot; newest first</span></div>
+          <div id="timeline" class="tl-cols"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOURCES ============ -->
+    <section class="page" id="page-sources">
+      <div class="grid">
+        <div class="card c5">
+          <div class="card-h"><h3>Method</h3><span class="cm">How this was built</span></div>
+          <div id="method"></div>
+        </div>
+        <div class="card c7">
+          <div class="card-h"><h3>Sources</h3><span class="cm">Primary first</span></div>
+          <div id="sources" class="src-cols"></div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <div class="card c6">
+          <div class="card-h"><h3>Reliability key</h3><span class="cm">Every figure carries one</span></div>
+          <div id="reliability"></div>
+        </div>
+        <div class="card c6">
+          <div class="card-h"><h3>Known gaps</h3><span class="cm">Not knowable from public filings</span></div>
+          <div id="gaps"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="tip"></div>
+<script>window.__DATA__ = {
+ "meta": {
+  "asof": "Market close 20 Nov 2026",
+  "ticker": "PCG",
+  "price": "$13.78",
+  "change": "-14.3% YTD",
+  "changeTone": "down",
+  "marketcap": "$30.3B",
+  "shares": "2,197.9M",
+  "pe": "11.7x",
+  "yield": "0.73%",
+  "filed": "10-K filed 12 Feb 2026"
+ },
+ "pages": {
+  "overview": {
+   "title": "Executive overview",
+   "sub": "FY2025 Form 10-K · filed 12 February 2026"
+  },
+  "financials": {
+   "title": "Financials",
+   "sub": "Three years of audited results, and what sits underneath them"
+  },
+  "ratebase": {
+   "title": "Rate base & capital plan",
+   "sub": "The earnings engine: invested capital times an authorized return"
+  },
+  "regulation": {
+   "title": "Regulation & rate cases",
+   "sub": "Every dollar of revenue is a CPUC or FERC decision"
+  },
+  "competition": {
+   "title": "Competition & policy",
+   "sub": "Who else can serve the customer, and what that does to load"
+  },
+  "risk": {
+   "title": "Risk & wildfire",
+   "sub": "The one risk that can wipe out a decade of earnings"
+  },
+  "timeline": {
+   "title": "Timeline & leadership",
+   "sub": "How the company got here, and who is running it"
+  },
+  "sources": {
+   "title": "Sources & method",
+   "sub": "Every number traces to one of these"
+  }
+ },
+ "overview": {
+  "hero": {
+   "eyebrow": "Fiscal year 2025 · 10-K filed 12 February 2026",
+   "h1a": "The turnaround is done.",
+   "h1b": "The bill is not.",
+   "lede": "PG&E earned $2.70 billion in 2025, its fourth straight profitable year after the 2019 bankruptcy. Revenue grew 2% to $24.9 billion. But the company now carries $57.4 billion of long-term debt and a $73.5 billion five-year capital plan, and every dollar of it depends on regulators approving rates that customers can still afford to pay."
+  },
+  "kpis": [
+   {
+    "label": "Operating revenue",
+    "value": "$24.94B",
+    "delta": "+2.1%",
+    "tone": "up",
+    "note": "FY2025 vs FY2024 ($24.42B). 10-K p.74."
+   },
+   {
+    "label": "Net income",
+    "value": "$2.70B",
+    "delta": "+7.6%",
+    "tone": "up",
+    "note": "FY2025 vs $2.51B. Fourth consecutive profitable year."
+   },
+   {
+    "label": "Diluted EPS",
+    "value": "$1.18",
+    "delta": "+2.6%",
+    "tone": "up",
+    "note": "FY2025 vs $1.15. 2,202M diluted shares."
+   },
+   {
+    "label": "Operating cash flow",
+    "value": "$8.72B",
+    "delta": "+8.5%",
+    "tone": "up",
+    "note": "FY2025 vs $8.04B."
+   },
+   {
+    "label": "Capital spending",
+    "value": "$11.79B",
+    "delta": "+13.7%",
+    "tone": "watch",
+    "note": "Cash paid for property, plant and equipment. $13.4B on an accrual basis."
+   },
+   {
+    "label": "Long-term debt",
+    "value": "$57.39B",
+    "delta": "+7.1%",
+    "tone": "watch",
+    "note": "FY2025 vs $53.57B. Debt funds the capital plan."
+   }
+  ],
+  "mix": {
+   "total": "$24.94B",
+   "parts": [
+    {
+     "name": "Electric",
+     "value": 18318,
+     "pct": 73.5,
+     "color": "#00A4DF"
+    },
+    {
+     "name": "Natural gas",
+     "value": 6617,
+     "pct": 26.5,
+     "color": "#FBBB36"
+    }
+   ]
+  },
+  "briefing": [
+   {
+    "h": "The profit is real, and it is regulated",
+    "p": "Net income of $2.70 billion is not a market win. It is the arithmetic of an authorized return applied to an approved rate base. The 2027 general rate case asks the CPUC to lift CPUC-jurisdictional rate base from $54.0 billion in 2026 to $85.4 billion in 2030. If that is granted, earnings grow without a single new customer. If it is cut, nothing else in the plan works."
+   },
+   {
+    "h": "Growth is bought with debt and equity",
+    "p": "The company committed $13.4 billion of capital spending in 2025, $11.8 billion of it in cash, against $8.7 billion of operating cash flow. The gap was funded by borrowing: long-term debt rose $3.8 billion, and $1.6 billion of mandatory convertible preferred stock was issued in 2024. Interest expense of $3.03 billion is now larger than the entire net income figure."
+   },
+   {
+    "h": "Wildfire is the whole risk, and it is not diversifiable",
+    "p": "AB 1054 created a statewide Wildfire Fund and a cap on liability, but the cap only applies if PG&E holds a valid safety certification and did not act with conscious disregard. The company also gets nothing from the fund until annual losses exceed the greater of $1.0 billion and its required insurance. One bad fire undoes years of rate-base growth."
+   },
+   {
+    "h": "The Eaton fire is someone else's liability, and still PG&E's problem",
+    "p": "The January 2025 Eaton fire in Los Angeles County is Southern California Edison's exposure, but it draws on the same statewide fund. PG&E disclosed that every $5 billion of fund receivables recorded by a participating utility would trigger roughly $1 billion of accelerated amortization of its own Wildfire Fund asset. It had already recorded $193 million of that as of 31 December 2025."
+   },
+   {
+    "h": "The stock is priced for doubt",
+    "p": "At $13.78 the shares trade at 11.7x 2025 earnings and yield 0.73%, against a utility sector that typically trades above 16x. The discount is the market charging PG&E for fire tail risk and for the possibility that the 2027 rate case comes in below request. The dividend policy targets a 20% payout ratio by 2028, which implies the payout grows faster than the earnings."
+   }
+  ]
+ },
+ "income": {
+  "years": [
+   "2023",
+   "2024",
+   "2025"
+  ],
+  "electric": [
+   17424,
+   17811,
+   18318
+  ],
+  "gas": [
+   7004,
+   6608,
+   6617
+  ],
+  "total": [
+   24428,
+   24419,
+   24935
+  ],
+  "cost_electricity": [
+   2443,
+   2261,
+   2609
+  ],
+  "cost_gas": [
+   1754,
+   1192,
+   1107
+  ],
+  "om": [
+   11924,
+   11808,
+   11349
+  ],
+  "sb901": [
+   1267,
+   33,
+   35
+  ],
+  "wildfire_claims": [
+   64,
+   94,
+   100
+  ],
+  "wildfire_fund": [
+   567,
+   383,
+   352
+  ],
+  "da": [
+   3738,
+   4189,
+   4634
+  ],
+  "opex": [
+   21757,
+   19960,
+   20186
+  ],
+  "operating_income": [
+   2671,
+   4459,
+   4749
+  ],
+  "interest_income": [
+   606,
+   604,
+   520
+  ],
+  "interest_expense": [
+   -2850,
+   -3051,
+   -3028
+  ],
+  "other": [
+   272,
+   300,
+   182
+  ],
+  "pretax": [
+   699,
+   2312,
+   2423
+  ],
+  "tax": [
+   -1557,
+   -200,
+   -280
+  ],
+  "net_income": [
+   2256,
+   2512,
+   2703
+  ],
+  "pref_div": [
+   14,
+   37,
+   110
+  ],
+  "to_common": [
+   2242,
+   2475,
+   2593
+  ],
+  "eps_diluted": [
+   1.05,
+   1.15,
+   1.18
+  ]
+ },
+ "revenue_series": [
+  {
+   "year": "2016",
+   "electric": null,
+   "gas": null,
+   "total": 17666
+  },
+  {
+   "year": "2017",
+   "electric": null,
+   "gas": null,
+   "total": 17135
+  },
+  {
+   "year": "2018",
+   "electric": null,
+   "gas": null,
+   "total": 16759
+  },
+  {
+   "year": "2019",
+   "electric": null,
+   "gas": null,
+   "total": 17129
+  },
+  {
+   "year": "2020",
+   "electric": null,
+   "gas": null,
+   "total": 18469
+  },
+  {
+   "year": "2021",
+   "electric": null,
+   "gas": null,
+   "total": 20642
+  },
+  {
+   "year": "2022",
+   "electric": null,
+   "gas": null,
+   "total": 21680
+  },
+  {
+   "year": "2023",
+   "electric": 17424,
+   "gas": 7004,
+   "total": 24428
+  },
+  {
+   "year": "2024",
+   "electric": 17811,
+   "gas": 6608,
+   "total": 24419
+  },
+  {
+   "year": "2025",
+   "electric": 18318,
+   "gas": 6617,
+   "total": 24935
+  }
+ ],
+ "margin_series": [
+  {
+   "year": "2016",
+   "pct": 11.8
+  },
+  {
+   "year": "2017",
+   "pct": 17.0
+  },
+  {
+   "year": "2018",
+   "pct": -57.9
+  },
+  {
+   "year": "2019",
+   "pct": -58.9
+  },
+  {
+   "year": "2020",
+   "pct": 9.5
+  },
+  {
+   "year": "2021",
+   "pct": 9.1
+  },
+  {
+   "year": "2022",
+   "pct": 8.5
+  },
+  {
+   "year": "2023",
+   "pct": 10.9
+  },
+  {
+   "year": "2024",
+   "pct": 18.3
+  },
+  {
+   "year": "2025",
+   "pct": 19.0
+  }
+ ],
+ "eps_series": [
+  {
+   "year": "2016",
+   "eps": 2.78
+  },
+  {
+   "year": "2017",
+   "eps": 3.21
+  },
+  {
+   "year": "2018",
+   "eps": -13.25
+  },
+  {
+   "year": "2019",
+   "eps": -14.5
+  },
+  {
+   "year": "2020",
+   "eps": -1.05
+  },
+  {
+   "year": "2021",
+   "eps": -0.05
+  },
+  {
+   "year": "2022",
+   "eps": 0.84
+  },
+  {
+   "year": "2023",
+   "eps": 1.05
+  },
+  {
+   "year": "2024",
+   "eps": 1.15
+  },
+  {
+   "year": "2025",
+   "eps": 1.18
+  }
+ ],
+ "cash_series": [
+  {
+   "year": "2022",
+   "ocf": 3721,
+   "capex": 9584,
+   "net_income": 1814
+  },
+  {
+   "year": "2023",
+   "ocf": 4747,
+   "capex": 9714,
+   "net_income": 2256
+  },
+  {
+   "year": "2024",
+   "ocf": 8035,
+   "capex": 10369,
+   "net_income": 2512
+  },
+  {
+   "year": "2025",
+   "ocf": 8716,
+   "capex": 11787,
+   "net_income": 2703
+  }
+ ],
+ "balance_growth": [
+  {
+   "label": "Total assets",
+   "y2024": 133660,
+   "y2025": 141611,
+   "yoy": 6.0
+  },
+  {
+   "label": "Stockholders' equity",
+   "y2024": 30149,
+   "y2025": 32540,
+   "yoy": 7.9
+  },
+  {
+   "label": "Long-term debt",
+   "y2024": 53569,
+   "y2025": 57387,
+   "yoy": 7.1
+  },
+  {
+   "label": "Regulatory assets (non-current)",
+   "y2024": 15561,
+   "y2025": 15981,
+   "yoy": 2.7
+  },
+  {
+   "label": "Regulatory liabilities (non-current)",
+   "y2024": 19417,
+   "y2025": 20188,
+   "yoy": 4.0
+  }
+ ],
+ "fin_kpis": [
+  {
+   "label": "Operating margin",
+   "value": "19.0%",
+   "note": "Operating income / revenue, FY2025"
+  },
+  {
+   "label": "Interest cover",
+   "value": "1.57x",
+   "note": "Operating income / interest expense"
+  },
+  {
+   "label": "Capex / cash flow",
+   "value": "1.35x",
+   "note": "Capital spending exceeds cash generated"
+  },
+  {
+   "label": "Return on equity",
+   "value": "8.3%",
+   "note": "Net income / ending stockholders' equity"
+  }
+ ],
+ "quality": [
+  {
+   "line": "Depreciation, amortisation and decommissioning",
+   "value": "$4.63B",
+   "read": "Up 11% on 2024 and now 18.6% of revenue. Grows mechanically with the rate base, so it is the most predictable line in the P&L."
+  },
+  {
+   "line": "Wildfire Fund expense",
+   "value": "$352M",
+   "read": "Non-cash amortisation of the fund asset. Falls if the fund looks healthier, jumps if a big fire drains it."
+  },
+  {
+   "line": "SB 901 securitisation charges",
+   "value": "$35M",
+   "read": "Down from $1.27B in 2023 as the 2019 securitisation runs off. A one-off that is nearly gone."
+  },
+  {
+   "line": "Wildfire-related claims, net of recoveries",
+   "value": "$100M",
+   "read": "Cash cost of the Kincade, Dixie and Mosquito fires. Small now; the tail is the risk, not the run rate."
+  },
+  {
+   "line": "Income tax benefit",
+   "value": "$280M",
+   "read": "A benefit, not an expense. 2023's $1.56B benefit flattered that year's net income by a wide margin."
+  },
+  {
+   "line": "Interest expense",
+   "value": "$3.03B",
+   "read": "Larger than net income. Every $1B of new debt at 5% costs about $50M of pre-tax earnings."
+  }
+ ],
+ "ratebase": [
+  {
+   "year": "2026",
+   "ratebase": 54.0,
+   "revreq": 15.4,
+   "kind": "adopted"
+  },
+  {
+   "year": "2027",
+   "ratebase": 67.0,
+   "revreq": 16.6,
+   "kind": "requested"
+  },
+  {
+   "year": "2028",
+   "ratebase": 73.4,
+   "revreq": 17.6,
+   "kind": "requested"
+  },
+  {
+   "year": "2029",
+   "ratebase": 79.4,
+   "revreq": 18.7,
+   "kind": "requested"
+  },
+  {
+   "year": "2030",
+   "ratebase": 85.4,
+   "revreq": 19.8,
+   "kind": "requested"
+  }
+ ],
+ "capex_plan": [
+  {
+   "year": "2025",
+   "capex": 13.4,
+   "kind": "recorded"
+  },
+  {
+   "year": "2026",
+   "capex": 12.4,
+   "kind": "forecast"
+  },
+  {
+   "year": "2027",
+   "capex": 13.4,
+   "kind": "forecast"
+  },
+  {
+   "year": "2028",
+   "capex": 15.4,
+   "kind": "forecast"
+  },
+  {
+   "year": "2029",
+   "capex": 16.3,
+   "kind": "forecast"
+  },
+  {
+   "year": "2030",
+   "capex": 16.0,
+   "kind": "forecast"
+  }
+ ],
+ "capex_facts": [
+  {
+   "k": "$45.0B",
+   "v": "CPUC-jurisdictional investment proposed for 2027-2030"
+  },
+  {
+   "k": "307 miles",
+   "v": "Electric lines proposed for undergrounding in the same period"
+  },
+  {
+   "k": "$2.85B",
+   "v": "Fire-risk mitigation capex excluded from equity rate base under SB 254"
+  },
+  {
+   "k": "$73.5B",
+   "v": "Total forecast capital expenditure 2026-2030, per the 10-K"
+  },
+  {
+   "k": "9.98%",
+   "v": "Authorised return on equity set in the December 2025 cost of capital decision"
+  },
+  {
+   "k": "$57.4B",
+   "v": "Long-term debt at 31 December 2025, the balance the plan is built on"
+  }
+ ],
+ "load_growth": [
+  {
+   "driver": "Data centres",
+   "note": "The 10-K names data centres first among expected load-growth drivers. Growth helps because fixed costs spread over more kilowatt-hours.",
+   "tone": "up"
+  },
+  {
+   "driver": "Electric vehicles",
+   "note": "Second named driver. Load arrives without a proportional increase in the distribution cost base.",
+   "tone": "up"
+  },
+  {
+   "driver": "Building electrification",
+   "note": "Third named driver, and the one that hurts gas: the 10-K expects gas demand to fall as policy pushes heating and cooking to electricity.",
+   "tone": "mixed"
+  },
+  {
+   "driver": "Customer self-generation",
+   "note": "Named as a rate pressure. Customers who leave the grid still leave fixed costs behind for everyone else.",
+   "tone": "down"
+  }
+ ],
+ "regulatory": [
+  {
+   "docket": "2027 General Rate Case",
+   "ask": "$45.0B of CPUC-jurisdictional investment, 2027-2030",
+   "status": "Filed 15 May 2025; errata 10 Nov 2025; pending",
+   "tone": "watch"
+  },
+  {
+   "docket": "Cost of capital",
+   "ask": "Return on equity and capital structure",
+   "status": "Final decision December 2025: ROE 9.98%, cost of debt 5.04%",
+   "tone": "up"
+  },
+  {
+   "docket": "2023 WMCE",
+   "ask": "$2.18B of wildfire cost recovery",
+   "status": "Final decision February 2026 authorising $1.9B",
+   "tone": "up"
+  },
+  {
+   "docket": "2024 WMCE",
+   "ask": "$596M of cost recovery",
+   "status": "Application filed November 2024; pending",
+   "tone": "watch"
+  },
+  {
+   "docket": "2023 WGSC",
+   "ask": "$2.5B of wildfire and gas safety costs",
+   "status": "Filed June 2023; $516M interim relief adopted March 2024",
+   "tone": "watch"
+  },
+  {
+   "docket": "Kincade and Dixie (AB 1054 review)",
+   "ask": "~$1.9B of 2019 and 2021 fire costs",
+   "status": "Application filed November 2025",
+   "tone": "watch"
+  },
+  {
+   "docket": "Transmission Owner 2021 (TO21)",
+   "ask": "$2.78B revenue requirement for 2024",
+   "status": "Accepted December 2023; other issues resolved August 2025",
+   "tone": "up"
+  }
+ ],
+ "reg_mechanics": [
+  {
+   "h": "Revenue requirement = expenses + depreciation + taxes + (rate of return x rate base)",
+   "p": "The 10-K states the formula in those words. Earnings therefore move with two things the company controls (how much it invests) and one it does not (what the CPUC allows it to earn)."
+  },
+  {
+   "h": "The GRC sets four years at a time",
+   "p": "The CPUC sets the test-year revenue requirement and then authorises attrition-year increases. That is why the 2027 filing covers 2027 through 2030 in one decision."
+  },
+  {
+   "h": "Pass-through costs do not touch net income",
+   "p": "Commodity costs are collected from customers and paid to suppliers. A spike in gas prices inflates revenue and cost of gas by the same amount, which is why a 2% revenue rise can coexist with flat earnings."
+  },
+  {
+   "h": "FERC sets transmission separately",
+   "p": "Transmission revenue runs on a formula rate with an annual update, not a GRC cycle. It is the faster-moving and less contested half of the regulatory calendar."
+  }
+ ],
+ "competition": [
+  {
+   "name": "Community Choice Aggregators",
+   "type": "Load departure",
+   "share": "Material",
+   "note": "Cities and counties buy generation for their residents and leave PG&E to deliver it. PG&E keeps the wires and loses the energy margin."
+  },
+  {
+   "name": "Direct Access",
+   "type": "Load departure",
+   "share": "Capped by statute",
+   "note": "Non-residential customers can buy from energy service providers up to annual limits set for each utility."
+  },
+  {
+   "name": "Rooftop solar and storage",
+   "type": "Volume loss",
+   "share": "Growing",
+   "note": "Self-generation cuts kilowatt-hour sales while fixed distribution costs stay. The 10-K names it as a rate pressure."
+  },
+  {
+   "name": "Municipalisation",
+   "type": "Structural",
+   "share": "Local",
+   "note": "Cities can form their own utility. Rare, slow, and expensive, but it removes the asset from the rate base permanently."
+  },
+  {
+   "name": "Gas electrification",
+   "type": "Demand destruction",
+   "share": "Policy-driven",
+   "note": "The 10-K expects gas demand to decline in coming years in response to California climate policy."
+  },
+  {
+   "name": "Other investor-owned utilities",
+   "type": "Not a competitor",
+   "share": "n/a",
+   "note": "Service territories are franchised. SCE and SDG&E compete for capital and for regulatory attention, not for customers."
+  }
+ ],
+ "comp_read": [
+  {
+   "h": "There is no competitor for the wires",
+   "p": "PG&E's distribution network is a regulated monopoly with a franchised territory. Nobody is going to build a second set of poles."
+  },
+  {
+   "h": "The competition is for the kilowatt-hour",
+   "p": "CCAs, direct access and rooftop solar all take the energy sale and leave the delivery obligation. The margin on delivery is smaller than the margin on supply."
+  },
+  {
+   "h": "Load growth is the only real offset",
+   "p": "Data centres and vehicles add volume against a fixed cost base. That is the mechanism by which the capital plan stays affordable, and the 10-K leans on it explicitly."
+  },
+  {
+   "h": "Affordability is the binding constraint",
+   "p": "The filing says the capital plan places continuing upward pressure on customer rates and commits to limiting bill impacts. That sentence is a warning about the next rate case, not a promise."
+  }
+ ],
+ "wildfire_facts": [
+  {
+   "k": "AB 1054",
+   "v": "Statewide Wildfire Fund plus a cap on utility liability, conditional on safety certification"
+  },
+  {
+   "k": "$1.0B",
+   "v": "Annual loss threshold (or required insurance, if greater) before the fund responds"
+  },
+  {
+   "k": "SB 254",
+   "v": "Created a Continuation Account; excludes $2.85B of fire-mitigation capex from equity rate base"
+  },
+  {
+   "k": "$193M",
+   "v": "Accelerated Wildfire Fund amortisation recorded for the Eaton fire as of 31 Dec 2025"
+  },
+  {
+   "k": "~$1B",
+   "v": "Accelerated amortisation expected per $5B of fund receivables recorded by any participating utility"
+  },
+  {
+   "k": "40%",
+   "v": "Limitation applied to recoveries for the 2019 Kincade fire"
+  },
+  {
+   "k": "20 years",
+   "v": "Estimated life of the Wildfire Fund asset; PG&E expects to shorten it and test for accelerated amortisation"
+  },
+  {
+   "k": "24 Apr 2026",
+   "v": "Camp fire criminal restitution status hearing in Butte County"
+  }
+ ],
+ "scenarios": [
+  {
+   "case": "Rate case granted",
+   "eps": 1.55,
+   "multiple": 15.0,
+   "price": 23.25,
+   "tone": "up",
+   "note": "2027 GRC approved close to request, no major fire, multiple re-rates toward the utility sector."
+  },
+  {
+   "case": "Base: partial award",
+   "eps": 1.35,
+   "multiple": 13.0,
+   "price": 17.55,
+   "tone": "flat",
+   "note": "Rate base grows but below request; earnings compound in the high single digits; multiple stays discounted."
+  },
+  {
+   "case": "Adverse fire outcome",
+   "eps": 0.8,
+   "multiple": 9.0,
+   "price": 7.2,
+   "tone": "down",
+   "note": "A catastrophic fire with a certification or prudence challenge. Earnings fall and the multiple compresses together."
+  }
+ ],
+ "sensitivity": {
+  "cols": [
+   "10x",
+   "12x",
+   "14x",
+   "16x"
+  ],
+  "rows": [
+   {
+    "eps": "$1.20",
+    "vals": [
+     12.0,
+     14.4,
+     16.8,
+     19.2
+    ]
+   },
+   {
+    "eps": "$1.35",
+    "vals": [
+     13.5,
+     16.2,
+     18.9,
+     21.6
+    ]
+   },
+   {
+    "eps": "$1.55",
+    "vals": [
+     15.5,
+     18.6,
+     21.7,
+     24.8
+    ]
+   },
+   {
+    "eps": "$1.75",
+    "vals": [
+     17.5,
+     21.0,
+     24.5,
+     28.0
+    ]
+   }
+  ],
+  "note": "Model. EPS x P/E, no dividend. The current price of $13.78 sits just under the $1.20 / 12x cell."
+ },
+ "market": {
+  "price": "$13.78",
+  "high52": "$19.16",
+  "low52": "$11.77",
+  "mcap": "$30.3B",
+  "pe": "11.7x",
+  "yield": "0.73%",
+  "div_ps": "~$0.10",
+  "payout_target": "20% by 2028",
+  "drawdown": "-28%",
+  "note": "Price and range from Yahoo Finance, 20 Nov 2026. The 52-week range is the intraday high and low; the closing range was $11.95 to $19.11. P/E uses FY2025 diluted EPS of $1.18. Yield uses 2025 common dividends paid of $220M over the current share count."
+ },
+ "risks": [
+  {
+   "risk": "Catastrophic wildfire caused by utility equipment",
+   "severity": "Critical",
+   "horizon": "Any day",
+   "evidence": "The 10-K states the potential that equipment ignites a catastrophic fire is significant, and that inverse condemnation imposes strict liability."
+  },
+  {
+   "risk": "Loss of safety certification, removing the liability cap",
+   "severity": "Critical",
+   "horizon": "Regulatory",
+   "evidence": "Without a valid OEIS certification the disallowance cap and the reformed prudence standard both fall away, and the burden of proof shifts to the utility."
+  },
+  {
+   "risk": "Wildfire Fund depletion by another utility's fire",
+   "severity": "High",
+   "horizon": "1-3 years",
+   "evidence": "The Eaton fire is SCE's exposure but draws on the same fund; PG&E disclosed roughly $1B of accelerated amortisation per $5B of receivables."
+  },
+  {
+   "risk": "2027 GRC awarded materially below request",
+   "severity": "High",
+   "horizon": "2026-2027",
+   "evidence": "The plan assumes rate base rises from $54.0B to $85.4B by 2030. A cut to the revenue requirement breaks the earnings trajectory."
+  },
+  {
+   "risk": "Interest cost outrunning authorised returns",
+   "severity": "High",
+   "horizon": "Ongoing",
+   "evidence": "Interest expense of $3.03B already exceeds net income. The cost of debt is set at 5.04% while the authorised ROE is 9.98%."
+  },
+  {
+   "risk": "Equity issuance diluting per-share earnings",
+   "severity": "Medium",
+   "horizon": "Ongoing",
+   "evidence": "Shares rose from 1.99B in 2022 to 2.20B in 2025, including $1.6B of mandatory convertible preferred issued in 2024."
+  },
+  {
+   "risk": "Customer affordability and political backlash",
+   "severity": "High",
+   "horizon": "Structural",
+   "evidence": "The 10-K concedes the capital plan places continuing upward pressure on customer rates and commits to limiting bill impacts."
+  },
+  {
+   "risk": "Regulatory lag on cost recovery",
+   "severity": "Medium",
+   "horizon": "Ongoing",
+   "evidence": "Wildfire costs are recovered through memorandum accounts and WMCE applications years after the spend, with the 2023 WMCE cut from $2.18B requested to $1.9B authorised."
+  },
+  {
+   "risk": "Gas demand decline stranding assets",
+   "severity": "Medium",
+   "horizon": "5-10 years",
+   "evidence": "The 10-K expects gas demand to fall in response to California climate policy, against a gas system that still produced $6.6B of revenue."
+  },
+  {
+   "risk": "Cyber or physical attack on grid infrastructure",
+   "severity": "Medium",
+   "horizon": "Any day",
+   "evidence": "Item 1C of the 10-K carries a dedicated cybersecurity disclosure; operational technology is the exposed surface."
+  },
+  {
+   "risk": "Camp fire criminal restitution still open",
+   "severity": "Medium",
+   "horizon": "2026",
+   "evidence": "The restitution status hearing in the Butte County matter was continued to 24 April 2026; restitution is not waivable and not offset by insurance."
+  },
+  {
+   "risk": "Wildfire Fund asset written down faster than expected",
+   "severity": "Medium",
+   "horizon": "1-2 years",
+   "evidence": "PG&E expects to shorten the 20-year estimated life of the fund asset and assess it for accelerated amortisation."
+  }
+ ],
+ "timeline": [
+  {
+   "date": "22 Oct 2026",
+   "headline": "Q3 2026 results filed: nine-month revenue $18.97B, EPS $1.06",
+   "category": "Filing"
+  },
+  {
+   "date": "12 Feb 2026",
+   "headline": "FY2025 10-K filed: revenue $24.94B, net income $2.70B, EPS $1.18",
+   "category": "Filing"
+  },
+  {
+   "date": "Feb 2026",
+   "headline": "CPUC final decision on 2023 WMCE authorises $1.9B of the $2.18B requested",
+   "category": "Regulatory"
+  },
+  {
+   "date": "Jan 2026",
+   "headline": "Sumeet Singh becomes CEO of the utility and EVP of Energy Delivery",
+   "category": "Leadership"
+  },
+  {
+   "date": "Dec 2025",
+   "headline": "Cost of capital decision: ROE 9.98%, cost of debt 5.04%",
+   "category": "Regulatory"
+  },
+  {
+   "date": "Nov 2025",
+   "headline": "Application filed to recover ~$1.9B of Kincade and Dixie fire costs under AB 1054",
+   "category": "Regulatory"
+  },
+  {
+   "date": "10 Nov 2025",
+   "headline": "Errata filed updating the 2027 GRC opening testimony and revenue request",
+   "category": "Regulatory"
+  },
+  {
+   "date": "15 May 2025",
+   "headline": "2027 general rate case filed, covering revenue requirements for 2027-2030",
+   "category": "Regulatory"
+  },
+  {
+   "date": "Jan 2025",
+   "headline": "Eaton fire burns in Los Angeles County; SCE exposure, but it draws on the shared fund",
+   "category": "Wildfire"
+  },
+  {
+   "date": "Mar 2024",
+   "headline": "CPUC adopts $516M of interim relief in the 2023 WGSC application",
+   "category": "Regulatory"
+  },
+  {
+   "date": "Dec 2023",
+   "headline": "FERC accepts the TO21 transmission rate case, $2.78B revenue requirement for 2024",
+   "category": "Regulatory"
+  },
+  {
+   "date": "2022",
+   "headline": "Mosquito fire; PG&E records a probable loss",
+   "category": "Wildfire"
+  },
+  {
+   "date": "2021",
+   "headline": "Dixie fire; PG&E records a probable loss",
+   "category": "Wildfire"
+  },
+  {
+   "date": "Jan 2021",
+   "headline": "Patricia Poppe becomes chief executive officer of PG&E Corporation",
+   "category": "Leadership"
+  },
+  {
+   "date": "Jul 2019",
+   "headline": "AB 1054 takes effect, creating the statewide Wildfire Fund",
+   "category": "Policy"
+  },
+  {
+   "date": "2019",
+   "headline": "Kincade fire; PG&E records a probable loss",
+   "category": "Wildfire"
+  },
+  {
+   "date": "29 Jan 2019",
+   "headline": "PG&E Corporation and the utility file for Chapter 11",
+   "category": "Bankruptcy"
+  },
+  {
+   "date": "2018",
+   "headline": "Camp fire; the liability that drove the bankruptcy",
+   "category": "Wildfire"
+  }
+ ],
+ "price_series": [
+  {
+   "m": "Nov 25",
+   "close": 16.12
+  },
+  {
+   "m": "Dec 25",
+   "close": 16.07
+  },
+  {
+   "m": "Jan 26",
+   "close": 15.42
+  },
+  {
+   "m": "Feb 26",
+   "close": 19.0
+  },
+  {
+   "m": "Mar 26",
+   "close": 17.57
+  },
+  {
+   "m": "Apr 26",
+   "close": 16.62
+  },
+  {
+   "m": "May 26",
+   "close": 16.34
+  },
+  {
+   "m": "Jun 26",
+   "close": 16.82
+  },
+  {
+   "m": "Jul 26",
+   "close": 17.38
+  },
+  {
+   "m": "Aug 26",
+   "close": 13.27
+  },
+  {
+   "m": "Sep 26",
+   "close": 12.25
+  },
+  {
+   "m": "Oct 26",
+   "close": 13.18
+  },
+  {
+   "m": "Nov 26",
+   "close": 13.78
+  }
+ ],
+ "governance": [
+  {
+   "name": "Patricia K. Poppe",
+   "role": "Chief Executive Officer, PG&E Corporation",
+   "since": "January 2021",
+   "note": "Joined from CMS Energy, where she was president and CEO. Inherited the post-bankruptcy turnaround."
+  },
+  {
+   "name": "Carolyn J. Burke",
+   "role": "EVP and Chief Financial Officer",
+   "since": "May 2023",
+   "note": "Previously CFO at Chevron Phillips Chemical. Owns the capital plan and the balance sheet."
+  },
+  {
+   "name": "Sumeet Singh",
+   "role": "CEO, Pacific Gas and Electric Company; EVP, Energy Delivery",
+   "since": "January 2026",
+   "note": "Promoted from EVP and Chief Operating Officer. Ran risk and safety before that, which is the job that matters here."
+  },
+  {
+   "name": "John R. Simon",
+   "role": "EVP, General Counsel and Chief Ethics & Compliance Officer",
+   "since": "August 2020",
+   "note": "Holds the legal exposure: wildfire litigation, restitution and regulatory enforcement."
+  }
+ ],
+ "sources": [
+  {
+   "group": "Primary filings",
+   "items": [
+    {
+     "name": "PG&E Corporation Form 10-K, FY2025",
+     "url": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000009/pcg-20251231.htm",
+     "note": "Filed 12 Feb 2026. Income statement p.74, rate case table p.65, capital plan, risk factors."
+    },
+    {
+     "name": "PG&E Corporation Form 10-Q, Q3 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1004980/000100498026000055/pcg-20260930.htm",
+     "note": "Filed 22 Oct 2026. Nine-month revenue, EPS, interest expense."
+    },
+    {
+     "name": "SEC XBRL company facts, CIK 0001004980",
+     "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001004980.json",
+     "note": "Ten-year revenue, net income, EPS, cash flow, capex and balance sheet series."
+    },
+    {
+     "name": "SEC submissions index, CIK 0001004980",
+     "url": "https://data.sec.gov/submissions/CIK0001004980.json",
+     "note": "Filing dates and accession numbers for the 10-K and 10-Q used here."
+    }
+   ]
+  },
+  {
+   "group": "Market data",
+   "items": [
+    {
+     "name": "Yahoo Finance daily closes, PCG",
+     "url": "https://query1.finance.yahoo.com/v8/finance/chart/PCG",
+     "note": "Last close $13.78, 52-week range $11.77-$19.16, twelve-month monthly series."
+    }
+   ]
+  },
+  {
+   "group": "Regulator and statute",
+   "items": [
+    {
+     "name": "California Public Utilities Commission",
+     "url": "https://www.cpuc.ca.gov/",
+     "note": "Regulator for the general rate case, cost of capital, WMCE and WGSC proceedings described here."
+    },
+    {
+     "name": "AB 1054 (2019)",
+     "url": "https://leginfo.legislature.ca.gov/",
+     "note": "Wildfire Fund, safety certification, liability cap. Described in 10-K Item 1A and Note 14."
+    },
+    {
+     "name": "SB 254 (2023)",
+     "url": "https://leginfo.legislature.ca.gov/",
+     "note": "Continuation Account and the $2.85B equity rate base exclusion. Described in the 10-K."
+    }
+   ]
+  }
+ ],
+ "method": [
+  "Everything starts from the FY2025 Form 10-K filed on 12 February 2026. Revenue, expenses, earnings, cash flow and balance sheet lines are taken from the consolidated statements of income and cash flows on page 74 and following.",
+  "The ten-year history comes from the SEC XBRL company facts API, filtered to annual 10-K facts. Where a concept was not tagged in a given year, the field is left empty rather than estimated.",
+  "Rate base, revenue requirement and the capital plan are the company's own figures from the 2027 GRC filing and the 10-K liquidity discussion. They are requests, not outcomes, and are labelled as such.",
+  "Scenario prices and the sensitivity grid are models: earnings per share multiplied by a price-to-earnings multiple. They are arithmetic, not forecasts, and nothing in them is sourced from a filing.",
+  "Market data is the 20 November 2026 close. Ratios built on it are computed, not reported."
+ ],
+ "reliability": [
+  {
+   "tone": "up",
+   "label": "Audited filing",
+   "body": "Taken directly from the 10-K or 10-Q. These are the numbers the company signed."
+  },
+  {
+   "tone": "watch",
+   "label": "Company forecast or request",
+   "body": "The capital plan, rate base and revenue requirement are what PG&E asked for. The CPUC has not granted them."
+  },
+  {
+   "tone": "down",
+   "label": "Model",
+   "body": "Scenario prices and the sensitivity grid are calculated. Treat them as arithmetic, not prediction."
+  }
+ ],
+ "gaps": [
+  {
+   "q": "What will the CPUC actually grant in the 2027 GRC?",
+   "a": "Unknown until the decision. The dashboard shows the request, and the scenario page shows what happens if it is cut."
+  },
+  {
+   "q": "What is the true tail liability for a future fire?",
+   "a": "Not estimable. The 10-K says so directly for the recorded fire liabilities, and inverse condemnation is strict liability."
+  },
+  {
+   "q": "How much of the Wildfire Fund is left?",
+   "a": "The 10-K discloses PG&E's own asset and the amortisation mechanics, not the fund's total balance. Fund solvency is a statewide question."
+  },
+  {
+   "q": "Where does the 2026 guidance land?",
+   "a": "The 10-K carries no annual EPS guidance. Guidance is given on earnings calls, which are not filings, so it is excluded here."
+  }
+ ]
+};</script>
+<script>/* =========================================================================
+   PG&E - THE REGULATED TURNAROUND  |  dashboard engine
+   Vanilla JS + hand-built SVG. No dependencies, works offline.
+   Chart engine carried over from the NVIDIA pack; renderers rewritten.
+   ========================================================================= */
+
+/* =========================================================================
+   PG&E 10-K DASHBOARD  |  dashboard engine
+   Vanilla JS + hand-built SVG. No dependencies, works offline.
+   ========================================================================= */
+
+const DATA = window.__DATA__ || {};
+
+/* ---------- formatting ---------- */
+const F = {
+  usd: v => (v == null ? 'n/a' : Math.abs(v) >= 1000
+    ? '$' + (v / 1000).toFixed(2) + 'T'
+    : '$' + v.toFixed(1) + 'B'),
+  usd2: v => (v == null ? 'n/a' : '$' + v.toFixed(2) + 'B'),
+  pct: v => (v == null ? 'n/a' : v.toFixed(1) + '%'),
+  pctSigned: v => (v == null ? 'n/a' : (v > 0 ? '+' : '') + v.toFixed(1) + '%'),
+  x: v => (v == null ? 'n/a' : v.toFixed(1) + 'x'),
+  num: v => (v == null ? 'n/a' : v.toLocaleString('en-US')),
+  money0: v => (v == null ? 'n/a' : '$' + Math.round(v).toLocaleString('en-US')),
+};
+
+const NS = 'http://www.w3.org/2000/svg';
+const svg = (tag, attrs = {}) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  return n;
+};
+const clear = node => { while (node.firstChild) node.removeChild(node.firstChild); };
+
+/* redraw charts when their container actually changes width */
+const RO = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(entries => {
+  for (const e of entries) {
+    const h = e.target;
+    if (!h.__redraw) continue;
+    const w = Math.round(e.contentRect.width);
+    if (h.__w === w) continue;
+    h.__w = w;
+    clearTimeout(h.__t);
+    h.__t = setTimeout(() => { try { h.__redraw(); } catch (err) { } }, 50);
+  }
+}) : null;
+
+function redrawOn(host, fn) {
+  host.__redraw = fn;
+  host.__w = Math.round(host.getBoundingClientRect().width);
+  if (RO) RO.observe(host);
+}
+
+/* ---------- global tooltip ---------- */
+let TIP;
+function tip() {
+  if (!TIP) { TIP = document.getElementById('tip'); }
+  return TIP;
+}
+function bindTip(node, html) {
+  node.style.cursor = 'default';
+  node.addEventListener('mouseenter', e => {
+    const t = tip(); t.innerHTML = html; t.classList.add('on');
+  });
+  node.addEventListener('mousemove', e => {
+    const t = tip();
+    const w = t.offsetWidth, h = t.offsetHeight;
+    let x = e.clientX + 16, y = e.clientY + 16;
+    if (x + w > innerWidth - 12) x = e.clientX - w - 16;
+    if (y + h > innerHeight - 12) y = e.clientY - h - 16;
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+  });
+  node.addEventListener('mouseleave', () => tip().classList.remove('on'));
+}
+
+/* ---------- scales ---------- */
+function niceStep(span, target) {
+  if (!(span > 0)) return 1;
+  const raw = span / (target || 5);
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / mag;
+  const mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+  return mult * mag;
+}
+
+function niceAxis(v, target = 5) {
+  if (!(v > 0)) return { top: 10, step: 2 };
+  const raw = v / target;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / mag;
+  const mult = n <= 1 ? 1 : n <= 1.5 ? 1.5 : n <= 2 ? 2 : n <= 2.5 ? 2.5
+    : n <= 3 ? 3 : n <= 4 ? 4 : n <= 5 ? 5 : n <= 6 ? 6 : n <= 8 ? 8 : 10;
+  const step = mult * mag;
+  return { top: step * Math.ceil(v / step), step };
+}
+
+/* =========================================================================
+   LINE CHART
+   cfg: { labels, series:[{name,color,values,dash,fill}], height, yFmt,
+          yTicks, min, max, area, endLabel, band }
+   ========================================================================= */
+function lineChart(host, cfg) {
+  clear(host);
+  const W = Math.max(240, Math.round(host.getBoundingClientRect().width) || host.clientWidth || 640);
+  const H = cfg.height || 260;
+  const P = { t: 16, r: cfg.endLabel ? 66 : 16, b: 34, l: 64 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const labels = cfg.labels || [];
+
+  let vals = [];
+  (cfg.series || []).forEach(s => s.values.forEach(v => { if (v != null) vals.push(v); }));
+  if (!vals.length) return;
+
+  // Round the axis to a 1/2/2.5/5/10 step so ticks land on readable numbers
+  // instead of thirds of the range.
+  const lo0 = cfg.min != null ? cfg.min : Math.min(0, Math.min(...vals));
+  const hi0 = cfg.max != null ? cfg.max : Math.max(...vals) * 1.03;
+  const step = niceStep(hi0 - lo0, cfg.yTicks || 5);
+  const lo = cfg.min != null ? cfg.min : Math.floor(lo0 / step) * step;
+  const hi = cfg.max != null ? cfg.max : Math.ceil(hi0 / step) * step;
+  const yFmt = cfg.yFmt || F.usd;
+  const axFmt = cfg.axisFmt || yFmt;
+
+  const X = i => P.l + (labels.length <= 1 ? iw / 2 : (i / (labels.length - 1)) * iw);
+  const Y = v => P.t + ih - ((v - lo) / (hi - lo)) * ih;
+
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, role: 'img' });
+  root.setAttribute('class', 'chart-svg');
+  root.style.overflow = 'visible';
+
+  // gridlines
+  const ticks = Math.round((hi - lo) / step);
+  for (let i = 0; i <= ticks; i++) {
+    const v = lo + step * i;
+    const y = Y(v);
+    root.appendChild(svg('line', { x1: P.l, x2: P.l + iw, y1: y, y2: y, class: 'gl' }));
+    const t = svg('text', { x: P.l - 12, y: y + 4, class: 'axis', 'text-anchor': 'end' });
+    t.textContent = axFmt(v);
+    root.appendChild(t);
+  }
+
+  // x labels (thinned)
+  const every = Math.ceil(labels.length / 10);
+  labels.forEach((l, i) => {
+    if (i % every !== 0 && i !== labels.length - 1) return;
+    const t = svg('text', { x: X(i), y: H - 8, class: 'axis', 'text-anchor': 'middle' });
+    t.textContent = l;
+    root.appendChild(t);
+  });
+
+  // series
+  (cfg.series || []).forEach(ser => {
+    const pts = ser.values.map((v, i) => (v == null ? null : [X(i), Y(v)])).filter(Boolean);
+    if (!pts.length) return;
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+
+    if (ser.fill) {
+      const area = svg('path', {
+        d: d + ` L ${pts[pts.length - 1][0].toFixed(1)} ${P.t + ih} L ${pts[0][0].toFixed(1)} ${P.t + ih} Z`,
+        fill: ser.fill, opacity: 0.9
+      });
+      root.appendChild(area);
+    }
+
+    const path = svg('path', {
+      d, fill: 'none', stroke: ser.color, 'stroke-width': ser.width || 2.4,
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      'stroke-dasharray': ser.dash || 'none'
+    });
+    root.appendChild(path);
+
+    // draw-in
+    try {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      requestAnimationFrame(() => {
+        path.style.transition = 'stroke-dashoffset 900ms cubic-bezier(.22,1,.36,1)';
+        path.style.strokeDashoffset = 0;
+      });
+    } catch (e) { /* noop */ }
+
+    // end label
+    if (cfg.endLabel) {
+      const last = pts[pts.length - 1];
+      const t = svg('text', {
+        x: last[0] + 8, y: last[1] + 4, class: 'endlabel', fill: ser.color
+      });
+      t.textContent = yFmt(ser.values[ser.values.length - 1]);
+      root.appendChild(t);
+    }
+
+    // dots on last point
+    const last = pts[pts.length - 1];
+    root.appendChild(svg('circle', { cx: last[0], cy: last[1], r: 3.6, fill: ser.color, stroke: '#0B0E11', 'stroke-width': 2 }));
+  });
+
+  // hover bands
+  labels.forEach((l, i) => {
+    const w = iw / Math.max(1, labels.length - 1);
+    const rect = svg('rect', {
+      x: X(i) - w / 2, y: P.t, width: w, height: ih, fill: 'transparent'
+    });
+    const rows = (cfg.series || []).map(s => {
+      const v = s.values[i];
+      return `<div class="tr"><i style="background:${s.color}"></i>${s.name}<b>${v == null ? 'n/a' : yFmt(v)}</b></div>`;
+    }).join('');
+    bindTip(rect, `<div class="tt-h">${l}</div>${rows}`);
+    root.appendChild(rect);
+  });
+
+  host.appendChild(root);
+  redrawOn(host, () => lineChart(host, cfg));
+}
+
+/* =========================================================================
+   BAR CHART
+   cfg: { labels, series:[{name,color,values}], stacked, height, yFmt, horizontal }
+   ========================================================================= */
+function barChart(host, cfg) {
+  clear(host);
+  const W = Math.max(240, Math.round(host.getBoundingClientRect().width) || host.clientWidth || 640);
+  const H = cfg.height || 260;
+  const horiz = !!cfg.horizontal;
+  const P = horiz ? { t: 8, r: 56, b: 24, l: 118 } : { t: 16, r: 12, b: 34, l: 64 };
+  const iw = W - P.l - P.r, ih = H - P.t - P.b;
+  const labels = cfg.labels || [];
+  const series = cfg.series || [];
+
+  let maxV;
+  if (cfg.stacked) {
+    maxV = Math.max(...labels.map((_, i) => series.reduce((a, s) => a + (s.values[i] || 0), 0)));
+  } else {
+    maxV = Math.max(...series.flatMap(s => s.values.map(v => v || 0)));
+  }
+  const ax = cfg.max != null ? null : niceAxis(maxV * 1.03);
+  const hi = cfg.max != null ? cfg.max : ax.top;
+  const yFmt = cfg.yFmt || F.usd;
+  const axFmt = cfg.axisFmt || yFmt;
+  const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', height: H });
+  root.setAttribute('class', 'chart-svg');
+  root.style.overflow = 'visible';
+
+  if (horiz) {
+    const rowH = ih / labels.length;
+    const barH = Math.min(22, rowH / (series.length + 0.6));
+    const vals = series[0].values;
+    const m = (cfg.max != null ? cfg.max : niceAxis(Math.max(...vals) * 1.03).top);
+    labels.forEach((l, i) => {
+      const y = P.t + i * rowH + (rowH - barH) / 2;
+      const t = svg('text', { x: P.l - 12, y: y + barH / 2 + 4, class: 'axis', 'text-anchor': 'end' });
+      t.textContent = l;
+      root.appendChild(t);
+      const w = (vals[i] / m) * iw;
+      const fill = (series[0].colors && series[0].colors[i]) || series[0].color;
+      const r = svg('rect', { x: P.l, y, width: Math.max(2, w), height: barH, rx: 3, fill, opacity: 0.92 });
+      r.classList.add('bar-h');
+      bindTip(r, `<div class="tt-h">${l}</div><div class="tr"><b>${yFmt(vals[i])}</b></div>`);
+      root.appendChild(r);
+      const v = svg('text', { x: P.l + w + 8, y: y + barH / 2 + 4, class: 'axis strong' });
+      v.textContent = yFmt(vals[i]);
+      root.appendChild(v);
+    });
+    host.appendChild(root);
+    redrawOn(host, () => barChart(host, cfg));
+    return;
+  }
+
+  const steps = ax ? Math.round(hi / ax.step) : 4;
+  for (let i = 0; i <= steps; i++) {
+    const v = (hi / steps) * i, y = P.t + ih - (v / hi) * ih;
+    root.appendChild(svg('line', { x1: P.l, x2: P.l + iw, y1: y, y2: y, class: 'gl' }));
+    const t = svg('text', { x: P.l - 12, y: y + 4, class: 'axis', 'text-anchor': 'end' });
+    t.textContent = axFmt(v);
+    root.appendChild(t);
+  }
+
+  const groupW = iw / labels.length;
+  const pad = groupW * 0.18;
+  const rawBw = cfg.stacked ? groupW - pad * 2 : (groupW - pad * 2) / series.length;
+  const bw = (cfg.stacked || labels.length >= 6) ? rawBw : Math.min(rawBw, 68);
+
+  labels.forEach((l, i) => {
+    const gx = P.l + i * groupW + (groupW - (cfg.stacked ? bw : bw * series.length)) / 2;
+    const t = svg('text', { x: P.l + i * groupW + groupW / 2, y: H - 10, class: 'axis', 'text-anchor': 'middle' });
+    t.textContent = l;
+    root.appendChild(t);
+
+    if (cfg.stacked) {
+      let acc = 0;
+      series.forEach(s => {
+        const v = s.values[i] || 0;
+        const h = (v / hi) * ih;
+        const y = P.t + ih - ((acc + v) / hi) * ih;
+        const r = svg('rect', { x: gx, y, width: Math.max(2, bw), height: Math.max(0, h), fill: s.color, rx: 2 });
+        r.classList.add('bar');
+        if (v > 0) bindTip(r, `<div class="tt-h">${l}</div><div class="tr"><i style="background:${s.color}"></i>${s.name}<b>${yFmt(v)}</b></div>`);
+        root.appendChild(r);
+        acc += v;
+      });
+    } else {
+      series.forEach((s, si) => {
+        const v = s.values[i] || 0;
+        const h = (v / hi) * ih;
+        const x = gx + si * bw;
+        const fill = (s.colors && s.colors[i]) || s.color || '#00A4DF';
+        const r = svg('rect', { x: x + 1, y: P.t + ih - h, width: Math.max(2, bw - 2), height: Math.max(0, h), fill, rx: 2 });
+        r.classList.add('bar');
+        bindTip(r, `<div class="tt-h">${l}</div><div class="tr"><i style="background:${fill}"></i>${s.name}<b>${yFmt(v)}</b></div>`);
+        root.appendChild(r);
+      });
+    }
+  });
+
+  host.appendChild(root);
+  redrawOn(host, () => barChart(host, cfg));
+}
+
+/* =========================================================================
+   DONUT
+   ========================================================================= */
+function donut(host, items, opts = {}) {
+  clear(host);
+  const size = opts.size || 190;
+  const r = size / 2, cx = r, cy = r;
+  const total = items.reduce((a, b) => a + b.value, 0) || 1;
+  const root = svg('svg', { viewBox: `0 0 ${size} ${size}`, width: size, height: size });
+  let a0 = -Math.PI / 2;
+  const th = opts.thickness || 22;
+
+  items.forEach(it => {
+    const a1 = a0 + (it.value / total) * Math.PI * 2;
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    const ri = r - th;
+    const p = [
+      `M ${cx + Math.cos(a0) * r} ${cy + Math.sin(a0) * r}`,
+      `A ${r} ${r} 0 ${large} 1 ${cx + Math.cos(a1) * r} ${cy + Math.sin(a1) * r}`,
+      `L ${cx + Math.cos(a1) * ri} ${cy + Math.sin(a1) * ri}`,
+      `A ${ri} ${ri} 0 ${large} 0 ${cx + Math.cos(a0) * ri} ${cy + Math.sin(a0) * ri}`,
+      'Z'
+    ].join(' ');
+    const path = svg('path', { d: p, fill: it.color, opacity: .95 });
+    bindTip(path, `<div class="tt-h">${it.label}</div><div class="tr"><b>${opts.fmt ? opts.fmt(it.value) : it.value}</b></div><div class="tr muted">${((it.value / total) * 100).toFixed(1)}% of total</div>`);
+    root.appendChild(path);
+    a0 = a1;
+  });
+
+  host.appendChild(root);
+}
+
+/* =========================================================================
+   SPARKLINE
+   ========================================================================= */
+function spark(host, values, color = 'var(--green)', h = 24) {
+  clear(host);
+  const W = host.clientWidth || 120;
+  const hi = Math.max(...values), lo = Math.min(...values);
+  const d = values.map((v, i) => {
+    const x = (i / (values.length - 1)) * W;
+    const y = h - 2 - ((v - lo) / (hi - lo || 1)) * (h - 6);
+    return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+  }).join(' ');
+  const root = svg('svg', { viewBox: `0 0 ${W} ${h}`, width: '100%', height: h });
+  root.appendChild(svg('path', { d: d + ` L ${W} ${h} L 0 ${h} Z`, fill: color, opacity: .12 }));
+  root.appendChild(svg('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.8, 'stroke-linejoin': 'round' }));
+  host.appendChild(root);
+}
+
+/* =========================================================================
+   THREAT BOARD
+   Three columns by when the threat actually lands. Cards flow naturally so
+   long evidence never gets clipped by a fixed grid cell.
+   ========================================================================= */
+function kpiCard({ label, value, sub, delta, deltaTone, spark: sp, accent }) {
+  const d = document.createElement('div');
+  d.className = 'kpi' + (accent ? ' accent' : '');
+  d.innerHTML = `
+    <div class="kpi-label">${label}</div>
+    <div class="kpi-value">${value}</div>
+    ${delta ? `<div class="kpi-delta ${deltaTone || 'up'}">${delta}</div>` : ''}
+    ${sub ? `<div class="kpi-sub">${sub}</div>` : ''}
+    <div class="kpi-spark"></div>`;
+  if (sp && sp.length > 1) requestAnimationFrame(() => spark(d.querySelector('.kpi-spark'), sp, accent ? 'var(--green)' : 'var(--green)'));
+  return d;
+}
+
+/* =========================================================================
+   PG&E: THE REGULATED TURNAROUND  |  page renderers
+   Reads window.__DATA__ produced by make_data.py.
+   ========================================================================= */
+
+const BLUE = '#00A4DF';
+const AMBER = '#FBBB36';
+const RED = '#EF4444';
+const CYAN = '#5FCBE8';
+const VIOLET = '#8AB4D8';
+const GREY = '#5A6474';
+const GREEN = '#10B981';
+
+const pct = v => (v == null ? 'n/a' : v.toFixed(1) + '%');
+const bil = v => (v == null ? 'n/a' : '$' + v.toFixed(1) + 'B');
+const bil0 = v => (v == null ? 'n/a' : '$' + Math.round(v) + 'B');
+const num1 = v => (v == null ? 'n/a' : v.toFixed(1));
+const pctS = v => (v == null ? 'n/a' : (v > 0 ? '+' : '') + v.toFixed(1) + '%');
+
+function tagClass(tone) {
+  return tone === 'up' ? 'up' : tone === 'down' ? 'down' : tone === 'watch' ? 'warn' : 'info';
+}
+
+/* ---------- overview ---------- */
+function renderOverview() {
+  const d = DATA.overview || {};
+  const h = d.hero || {};
+
+  const eb = document.getElementById('hero-eyebrow');
+  if (eb) eb.textContent = h.eyebrow || '';
+
+  const h1 = document.getElementById('hero-h1');
+  if (h1) h1.innerHTML = `${h.h1a || ''}<br><em>${h.h1b || ''}</em>`;
+
+  const lede = document.getElementById('hero-lede');
+  if (lede) lede.textContent = h.lede || '';
+
+  const m = DATA.meta || {};
+  const hs = document.getElementById('hero-stats');
+  if (hs) {
+    hs.innerHTML = [
+      { l: 'Share price', v: m.price, s: m.ticker, tone: '' },
+      { l: 'Market cap', v: m.marketcap, s: 'at ' + m.price, tone: '' },
+      { l: 'P/E', v: m.pe, s: 'FY2025 diluted EPS', tone: '' },
+      { l: 'Dividend yield', v: m.yield, s: 'payout target 20% by 2028', tone: '' },
+    ].map(s => `
+      <div class="hstat"><div class="l">${s.l}</div>
+      <div class="v ${s.tone}">${s.v}</div>
+      <div class="s">${s.s}</div></div>`).join('');
+  }
+
+  const wrap = document.getElementById('kpi-grid');
+  if (wrap) {
+    clear(wrap);
+    (d.kpis || []).forEach(k => wrap.appendChild(kpiCard({
+      label: k.label, value: k.value,
+      delta: k.delta, deltaTone: k.tone, sub: k.note,
+    })));
+  }
+
+  const rev = DATA.revenue_series || [];
+  const el1 = document.getElementById('chart-revenue');
+  if (el1) lineChart(el1, {
+    labels: rev.map(r => r.year),
+    series: [{ name: 'Total revenue', color: BLUE, values: rev.map(r => r.total / 1000), fill: 'rgba(0,164,223,.10)' }],
+    height: 300, yFmt: bil,
+  });
+
+  const el2 = document.getElementById('chart-mix');
+  if (el2 && d.mix) {
+    donut(el2, (d.mix.parts || []).map(p => ({ name: p.name, value: p.value, color: p.color })), { size: 200, fmt: v => bil(v / 1000) });
+    const lg = document.getElementById('mix-legend');
+    if (lg) lg.innerHTML = (d.mix.parts || []).map(p => `
+      <div class="mixrow"><span><i style="background:${p.color}"></i>${p.name}</span>
+      <b>${p.pct.toFixed(1)}%</b></div>`).join('');
+  }
+
+  const br = document.getElementById('briefing');
+  if (br) br.innerHTML = (d.briefing || []).map((b, i) => `
+    <div class="brief">
+      <div class="brief-n">0${i + 1}</div>
+      <div><div class="brief-t">${b.h}</div><div class="brief-b">${b.p}</div></div>
+    </div>`).join('');
+}
+
+/* ---------- financials ---------- */
+function renderFinancials() {
+  const kw = document.getElementById('fin-kpis');
+  if (kw) {
+    clear(kw);
+    (DATA.fin_kpis || []).forEach(k => kw.appendChild(kpiCard({ label: k.label, value: k.value, sub: k.note })));
+  }
+
+  const inc = DATA.income || {};
+  const years = inc.years || [];
+
+  const seg = document.getElementById('chart-segments');
+  if (seg) barChart(seg, {
+    labels: years,
+    stacked: true,
+    series: [
+      { name: 'Electric', color: BLUE, values: (inc.electric || []).map(v => v / 1000) },
+      { name: 'Natural gas', color: AMBER, values: (inc.gas || []).map(v => v / 1000) },
+    ],
+    height: 300, yFmt: bil,
+  });
+
+  const mg = document.getElementById('chart-margin');
+  if (mg) lineChart(mg, {
+    labels: (DATA.margin_series || []).map(r => r.year),
+    series: [{ name: 'Operating margin', color: BLUE, values: (DATA.margin_series || []).map(r => r.pct) }],
+    height: 250, yFmt: v => Math.round(v) + '%',
+  });
+
+  const ep = document.getElementById('chart-eps');
+  if (ep) lineChart(ep, {
+    labels: (DATA.eps_series || []).map(r => r.year),
+    series: [{ name: 'Diluted EPS', color: BLUE, values: (DATA.eps_series || []).map(r => r.eps) }],
+    height: 250, yFmt: v => (v < 0 ? '-$' : '$') + Math.abs(v).toFixed(0),
+  });
+
+  const cash = document.getElementById('chart-cash');
+  if (cash) barChart(cash, {
+    labels: (DATA.cash_series || []).map(r => r.year),
+    series: [
+      { name: 'Operating cash flow', color: BLUE, values: (DATA.cash_series || []).map(r => r.ocf / 1000) },
+      { name: 'Capital spending', color: AMBER, values: (DATA.cash_series || []).map(r => r.capex / 1000) },
+    ],
+    height: 260, yFmt: bil,
+  });
+
+  const bal = document.getElementById('chart-balance');
+  if (bal) barChart(bal, {
+    labels: (DATA.balance_growth || []).map(r => r.label),
+    horizontal: true,
+    series: [{
+      name: 'Year on year',
+      values: (DATA.balance_growth || []).map(r => r.yoy),
+      colors: (DATA.balance_growth || []).map(r => BLUE),
+    }],
+    height: 260, yFmt: pctS,
+  });
+
+  const q = document.getElementById('quality-table');
+  if (q) q.innerHTML = `
+    <table class="tbl">
+      <thead><tr><th style="width:26%">Line</th><th style="width:12%" class="r">FY2025</th><th>Read</th></tr></thead>
+      <tbody>${(DATA.quality || []).map(r => `
+        <tr><td class="strong">${r.line}</td>
+            <td class="r num">${r.value}</td>
+            <td>${r.read}</td></tr>`).join('')}</tbody>
+    </table>`;
+}
+
+/* ---------- rate base ---------- */
+function renderRatebase() {
+  const rb = DATA.ratebase || [];
+
+  const el = document.getElementById('chart-ratebase');
+  if (el) barChart(el, {
+    labels: rb.map(r => r.year),
+    series: [{
+      name: 'Weighted-average rate base',
+      values: rb.map(r => r.ratebase),
+      colors: rb.map(r => (r.kind === 'adopted' ? GREY : BLUE)),
+    }],
+    height: 300, yFmt: bil0,
+  });
+
+  const el2 = document.getElementById('chart-revreq');
+  if (el2) lineChart(el2, {
+    labels: rb.map(r => r.year),
+    series: [{ name: 'Revenue requirement', color: AMBER, values: rb.map(r => r.revreq) }],
+    height: 300, yFmt: bil0,
+  });
+
+  const cp = document.getElementById('chart-capex');
+  if (cp) barChart(cp, {
+    labels: (DATA.capex_plan || []).map(r => r.year),
+    series: [{
+      name: 'Capital expenditure',
+      values: (DATA.capex_plan || []).map(r => r.capex),
+      colors: (DATA.capex_plan || []).map(r => (r.kind === 'recorded' ? GREY : BLUE)),
+    }],
+    height: 300, yFmt: bil0,
+  });
+
+  const f = document.getElementById('capex-facts');
+  if (f) f.innerHTML = `<div class="deal-grid">${(DATA.capex_facts || []).map(x => `
+    <div class="deal"><div class="deal-name">${x.k}</div>
+      <div class="deal-desc" style="margin-top:6px;font-size:11px">${x.v}</div></div>`).join('')}</div>`;
+
+  const lg = document.getElementById('load-growth');
+  if (lg) lg.innerHTML = (DATA.load_growth || []).map(x => `
+    <div class="risk-row">
+      <div class="risk-main">
+        <div class="risk-title">${x.driver}</div>
+        <div class="risk-ev">${x.note}</div>
+      </div>
+      <span class="tag ${tagClass(x.tone)}">${x.tone === 'up' ? 'helps' : x.tone === 'down' ? 'hurts' : 'mixed'}</span>
+    </div>`).join('');
+}
+
+/* ---------- regulation ---------- */
+function renderRegulation() {
+  const t = document.getElementById('reg-table');
+  if (t) t.innerHTML = `
+    <table class="tbl">
+      <thead><tr><th style="width:22%">Proceeding</th><th style="width:26%">Ask</th><th>Status as disclosed</th><th style="width:9%" class="r">Read</th></tr></thead>
+      <tbody>${(DATA.regulatory || []).map(r => `
+        <tr><td class="strong">${r.docket}</td>
+            <td>${r.ask}</td>
+            <td>${r.status}</td>
+            <td class="r"><span class="tag ${tagClass(r.tone)}">${r.tone === 'up' ? 'good' : r.tone === 'down' ? 'bad' : 'watch'}</span></td></tr>`).join('')}</tbody>
+    </table>`;
+
+  const m = document.getElementById('reg-mechanics');
+  if (m) m.innerHTML = (DATA.reg_mechanics || []).map((b, i) => `
+    <div class="brief">
+      <div class="brief-n">0${i + 1}</div>
+      <div><div class="brief-t">${b.h}</div><div class="brief-b">${b.p}</div></div>
+    </div>`).join('');
+}
+
+/* ---------- competition ---------- */
+function renderCompetition() {
+  const t = document.getElementById('comp-table');
+  if (t) t.innerHTML = `
+    <table class="tbl">
+      <thead><tr><th style="width:26%">Channel</th><th style="width:14%">Type</th><th style="width:16%">Scale</th><th>What it does to PG&amp;E</th></tr></thead>
+      <tbody>${(DATA.competition || []).map(r => `
+        <tr><td class="strong">${r.name}</td>
+            <td>${r.type}</td>
+            <td>${r.share}</td>
+            <td>${r.note}</td></tr>`).join('')}</tbody>
+    </table>`;
+
+  const c = document.getElementById('comp-read');
+  if (c) c.innerHTML = (DATA.comp_read || []).map((b, i) => `
+    <div class="brief">
+      <div class="brief-n">0${i + 1}</div>
+      <div><div class="brief-t">${b.h}</div><div class="brief-b">${b.p}</div></div>
+    </div>`).join('');
+}
+
+/* ---------- risk ---------- */
+function renderRisk() {
+  const w = document.getElementById('wildfire-facts');
+  if (w) w.innerHTML = `<div class="deal-grid" style="grid-template-columns:1fr 1fr">${(DATA.wildfire_facts || []).map(x => `
+    <div class="deal"><div class="deal-name">${x.k}</div>
+      <div class="deal-desc" style="margin-top:6px;font-size:10.5px">${x.v}</div></div>`).join('')}</div>`;
+
+  const sc = document.getElementById('chart-scenarios');
+  if (sc) barChart(sc, {
+    labels: (DATA.scenarios || []).map(r => r.case),
+    series: [{
+      name: 'Implied price',
+      values: (DATA.scenarios || []).map(r => r.price),
+      colors: (DATA.scenarios || []).map(r => (r.tone === 'up' ? BLUE : r.tone === 'down' ? RED : AMBER)),
+    }],
+    height: 260, yFmt: v => '$' + v.toFixed(2), axisFmt: v => '$' + v.toFixed(0),
+  });
+
+  const sn = document.getElementById('scenario-note');
+  if (sn) sn.innerHTML = (DATA.scenarios || []).map(r =>
+    `<b>${r.case}</b>: $${r.eps.toFixed(2)} EPS &times; ${r.multiple.toFixed(1)}x. ${r.note}`).join('<br>');
+
+  const se = document.getElementById('sensitivity');
+  if (se) {
+    const s = DATA.sensitivity || { cols: [], rows: [] };
+    se.innerHTML = `
+      <div class="matrix" style="grid-template-columns:74px repeat(${s.cols.length},1fr)">
+        <div></div>${s.cols.map(c => `<div class="mx-col">P/E ${c}</div>`).join('')}
+        ${s.rows.map((r, ri) => `
+          <div class="mx-row">${r.eps}</div>
+          ${r.vals.map((v, ci) => `
+            <div class="mx-cell heat-${v < 13.78 ? 0 : v < 17 ? 1 : v < 21 ? 2 : 3}">
+              <div class="mx-chip" style="font-size:13px;font-weight:600;background:none;border:none;padding:0">$${v.toFixed(2)}</div>
+              <div class="mx-chip" style="background:none;border:none;padding:0;font-size:9.5px;color:#6B7787">${((v / 13.78 - 1) * 100).toFixed(0)}% vs today</div>
+            </div>`).join('')}`).join('')}
+      </div>
+      <p class="card-note" style="margin-top:12px">${s.note || ''}</p>`;
+  }
+
+  const ms = document.getElementById('market-strip');
+  if (ms) {
+    const m = DATA.market || {};
+    const cells = [
+      ['Last close', m.price], ['52-week high', m.high52], ['52-week low', m.low52],
+      ['Market cap', m.mcap], ['P/E (FY2025)', m.pe], ['Dividend yield', m.yield],
+      ['Dividend per share', m.div_ps], ['Payout target', m.payout_target],
+    ];
+    ms.innerHTML = `<div class="street" style="grid-template-columns:repeat(4,1fr) 260px">
+      ${cells.map(c => `<div class="st-cell"><div class="st-l">${c[0]}</div><div class="st-v">${c[1]}</div></div>`).join('')}
+      <div class="st-cell" style="grid-column:span 4;grid-row:2">
+        <div class="st-l">How these were derived</div>
+        <div class="st-s" style="font-size:11px;color:#8E9AAA;line-height:1.5">${m.note || ''}</div>
+      </div></div>`;
+  }
+
+  const rl = document.getElementById('risk-list');
+  if (rl) rl.innerHTML = (DATA.risks || []).map(r => `
+    <div class="risk-row">
+      <div class="risk-sev ${r.severity === 'Critical' ? 'bad' : r.severity === 'High' ? 'warn' : ''}">${r.severity}</div>
+      <div class="risk-main">
+        <div class="risk-title">${r.risk}</div>
+        <div class="risk-ev">${r.evidence}</div>
+      </div>
+      <div class="risk-hor">${r.horizon}</div>
+    </div>`).join('');
+}
+
+/* ---------- timeline ---------- */
+function renderTimeline() {
+  const p = document.getElementById('chart-price');
+  if (p) lineChart(p, {
+    labels: (DATA.price_series || []).map(r => r.m),
+    series: [{ name: 'Close', color: BLUE, values: (DATA.price_series || []).map(r => r.close) }],
+    height: 280, yFmt: v => '$' + v.toFixed(2), axisFmt: v => '$' + v.toFixed(0), endLabel: true,
+  });
+
+  const g = document.getElementById('gov-list');
+  if (g) g.innerHTML = (DATA.governance || []).map(x => `
+    <div class="gov">
+      <div class="gov-date">${x.since}</div>
+      <div><div class="gov-t">${x.name}</div>
+      <div class="gov-b">${x.role}. ${x.note}</div></div>
+    </div>`).join('');
+
+  const t = document.getElementById('timeline');
+  if (t) t.innerHTML = (DATA.timeline || []).map(x => {
+    const tone = /wildfire|bankruptcy/i.test(x.category) ? 'negative'
+      : /regulatory|filing|policy/i.test(x.category) ? 'positive' : 'neutral';
+    return `<div class="tl ${tone}">
+      <div class="tl-date">${x.date}</div>
+      <div class="tl-rail"><span class="tl-dot"></span></div>
+      <div class="tl-body"><div class="tl-head">${x.headline}</div>
+      <div class="tl-cat">${x.category}</div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- sources ---------- */
+function renderSources() {
+  const s = document.getElementById('sources');
+  if (s) {
+    const groupHtml = grp => `
+      <div class="src-group">
+        <div class="src-h">${grp.group}<em>${grp.items.length}</em></div>
+        ${grp.items.map(it => `
+          <div style="margin-bottom:12px">
+            <div class="src-n">${it.name}</div>
+            <a class="src-u" href="${it.url}" target="_blank" rel="noopener">${it.url}</a>
+            <div class="src-n" style="font-size:10.5px;color:#6B7787;margin-top:2px">${it.note}</div>
+          </div>`).join('')}
+      </div>`;
+    const srcs = DATA.sources || [];
+    const half = Math.ceil(srcs.length / 2);
+    s.innerHTML = `<div class="src-col">${srcs.slice(0, half).map(groupHtml).join('')}</div>
+                   <div class="src-col">${srcs.slice(half).map(groupHtml).join('')}</div>`;
+  }
+
+  const m = document.getElementById('method');
+  if (m) m.innerHTML = (DATA.method || []).map(p => `<p style="font-size:11.5px;color:#9AA6B6;line-height:1.65;margin:0 0 12px">${p}</p>`).join('');
+
+  const rel = document.getElementById('reliability');
+  if (rel) rel.innerHTML = (DATA.reliability || []).map(r => `
+    <div class="rel"><span class="rel-dot ${r.tone}"></span>
+      <div><div class="rel-t">${r.label}</div><div class="rel-b">${r.body}</div></div></div>`).join('');
+
+  const gaps = document.getElementById('gaps');
+  if (gaps) gaps.innerHTML = (DATA.gaps || []).map(g => `
+    <div class="gap"><div class="gap-q">${g.q}</div><div class="gap-a">${g.a}</div></div>`).join('');
+}
+
+/* ---------- navigation ---------- */
+const RENDERERS = {
+  overview: renderOverview,
+  financials: renderFinancials,
+  ratebase: renderRatebase,
+  regulation: renderRegulation,
+  competition: renderCompetition,
+  risk: renderRisk,
+  timeline: renderTimeline,
+  sources: renderSources,
+};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === id));
+  const meta = (DATA.pages || {})[id] || {};
+  const t = document.getElementById('page-title');
+  const st = document.getElementById('page-sub');
+  if (t) t.textContent = meta.title || '';
+  if (st) st.textContent = meta.sub || '';
+  document.querySelector('main').scrollTop = 0;
+  if (RENDERERS[id]) { try { RENDERERS[id](); } catch (e) { console.error('render ' + id, e); } }
+}
+
+function boot() {
+  if (/[?&]capture=1/.test(location.search)) document.documentElement.classList.add('capture');
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.addEventListener('click', () => showPage(n.dataset.page));
+  });
+
+  const asof = document.getElementById('asof');
+  if (asof) asof.textContent = DATA.meta?.asof || '';
+
+  const price = document.getElementById('hdr-price');
+  if (price && DATA.meta) {
+    price.innerHTML = `<b>${DATA.meta.price}</b><span class="${DATA.meta.changeTone || 'up'}" style="margin-left:7px">${DATA.meta.change}</span>`;
+  }
+  const mc = document.getElementById('hdr-mc');
+  if (mc && DATA.meta) mc.textContent = DATA.meta.marketcap;
+  const pe = document.getElementById('hdr-pe');
+  if (pe && DATA.meta) pe.textContent = DATA.meta.pe;
+
+  const start = (location.hash || '').replace('#', '') || 'overview';
+  showPage(RENDERERS[start] ? start : 'overview');
+
+  addEventListener('hashchange', () => {
+    const id = (location.hash || '').replace('#', '');
+    if (RENDERERS[id]) showPage(id);
+  });
+
+  let rt;
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const active = document.querySelector('.page.active');
+      if (active) {
+        const id = active.id.replace('page-', '');
+        if (RENDERERS[id]) { try { RENDERERS[id](); } catch (e) { } }
+      }
+    }, 250);
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+</script>
+</body>
+</html>

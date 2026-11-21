@@ -2,7 +2,7 @@
 
 **Data & Process Analyst** · Sacramento, CA
 
-Everything I've built, researched, or been recognized for, sorted by where it came from. The work case studies show processes I redesigned on the job. The projects and hobbies show the same habits on my own time: find the slow, manual part, write the judgment calls down as rules, build the tool, and measure whether it worked.
+Everything I've built, researched, or been recognized for, sorted by where it came from. The work case studies show processes I redesigned on the job, plus one self-directed rebuild of a public filing. The projects and hobbies show the same habits on my own time: find the slow, manual part, write the judgment calls down as rules, build the tool, and measure whether it worked.
 
 **How I build:** I design the logic and the test cases. AI writes the code (ChatGPT, Claude Code). I test it, feed the errors back, and iterate until it holds. I don't claim to write code by hand.
 
@@ -14,6 +14,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 |---|---|---|
 | [Weekly asset-records reconciliation](case-studies/01-asset-reconciliation.md) | Sacramento-area wastewater district | 4 hours → under 15 minutes a week (about 180 hours a year) |
 | [Permit classification: rules plus a model](case-studies/02-permit-classifier.md) | California statewide construction-research program | 64.3 → about 20 minutes per report; error 20–25% → under 10% |
+| [Reading a 10-K closely enough to rebuild it](case-studies/03-pge-10k-dashboard.md) | Self-directed · PG&E FY2025 | 25-sheet model and an eight-page dashboard, ten-year history, every figure sourced |
 
 ## Projects
 
@@ -38,7 +39,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 
 ## Full research papers
 
-Each item above also has a long-form write-up: problem, background, data, method, results, limitations and lessons, with every number traced to its source.
+Each item above also has a long-form write-up with problem, data, method, results and limitations, except the 10-K pack, where the dashboard itself is the artifact.
 
 | Paper | Short version | Words |
 |---|---|---|
