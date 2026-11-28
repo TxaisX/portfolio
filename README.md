@@ -15,6 +15,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 | [Weekly asset-records reconciliation](case-studies/01-asset-reconciliation.md) | Sacramento-area wastewater district | 4 hours → under 15 minutes a week (about 180 hours a year) |
 | [Permit classification: rules plus a model](case-studies/02-permit-classifier.md) | California statewide construction-research program | 64.3 → about 20 minutes per report; error 20–25% → under 10% |
 | [Reading a 10-K closely enough to rebuild it](case-studies/03-pge-10k-dashboard.md) | Self-directed · PG&E FY2025 | 25-sheet model and an eight-page dashboard, ten-year history, every figure sourced |
+| [Four financial models in Excel: PG&E and NVIDIA](case-studies/04-financial-analysis-excel.md) | Self-directed · PG&E and NVIDIA SEC filings | Five-year models for each, a side-by-side comparison, and a 2025 budget vs actual report, every input sourced |
 
 ## Projects
 
@@ -39,7 +40,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 
 ## Full research papers
 
-Each item above also has a long-form write-up with problem, data, method, results and limitations, except the 10-K pack, where the dashboard itself is the artifact.
+Each item above also has a long-form write-up with problem, data, method, results and limitations, except the 10-K pack and the four Excel models, where the dashboard and the workbooks are the artifact.
 
 | Paper | Short version | Words |
 |---|---|---|
