@@ -1,6 +1,6 @@
 # Laya: A Local, Reversible Gmail Labeler with Confidence Gates
 
-*Personal project · built and run on my own PC · September – October 2026 · Txais Xiong*
+*Personal project · started May 2026 · run daily on my own PC, September – October 2026 · Txais Xiong*
 
 ## Abstract
 
@@ -181,7 +181,7 @@ They show **coverage**: the tool made a decision on about four in five threads a
 5. **Coverage depends on the gate.** The 79% / 21% split reflects the chosen gate of 0.6 and the model's score distribution. I did not run the tool at other gate values, so I cannot say how sensitive the split is.
 6. **Category definitions are informal.** The categories overlap in places (a money notice can also be an account notice). I did not preserve a labeling guide, so I cannot say how the model resolved ambiguity.
 7. **Secondary figures.** The 2026-10-04 snapshot comes from an audit of my notes, not from re-reading the run output for this paper.
-8. **Self-reported usage.** That the tool ran daily from September to October 2026 is my own account, supported by one dated run record and one later snapshot, not by a complete run history.
+8. **Self-reported dates and usage.** That I started the project in May 2026, and that the tool ran daily from September to October 2026, is my own account. The daily runs are supported by one dated run record and one later snapshot, not by a complete run history.
 9. **Design drift.** The design described here is the 2026-09-28 documentation. Later versions of the workflow are outside this paper.
 
 ## 9 Future work

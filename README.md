@@ -22,7 +22,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 | Project | What it is | Status |
 |---|---|---|
 | [Kolux](projects/kolux.md) | Windows desktop app for running several AI coding agents side by side | v0.15.4, in daily use · [installers](https://github.com/TxaisX/kolux-releases) |
-| [Laya](projects/laya.md) | Gmail labeler built on a fine-tuned local model | Ran daily, Sept–Oct 2026 |
+| [Laya](projects/laya.md) | Gmail labeler built on a fine-tuned local model | Started May 2026, ran daily Sept–Oct 2026 |
 | [Vollyio](projects/vollyio.md) | Volleyball skill-analysis web and Android app | Closed as a product, kept public · [repo](https://github.com/TxaisX/vollyio) |
 
 ## Hobbies

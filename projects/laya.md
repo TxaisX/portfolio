@@ -1,6 +1,6 @@
 # Laya
 
-**Personal project** · 2026 · Gmail labeler built on a fine-tuned local model (source is private: it holds my mail credentials)
+**Personal project** · Started May 2026 · Gmail labeler built on a fine-tuned local model (source is private: it holds my mail credentials)
 
 📄 **Full research paper:** [Laya: A Local, Reversible Gmail Labeler with Confidence Gates](laya-paper.md) (about 3,200 words)
 
