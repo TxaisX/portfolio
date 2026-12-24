@@ -29,7 +29,7 @@ Everything I've built, researched, or been recognized for, sorted by where it ca
 
 | Hobby | What came out of it |
 |---|---|
-| [PC hardware refurbishing](hobbies/pc-hardware-refurbishing.md) | A price and resale database of 127 GPU/CPU models, a deal tracker, and a five-part market research study |
+| [PC component price research](hobbies/pc-hardware-refurbishing.md) | A used-price database of 127 GPU/CPU models, a listing tracker, and a five-part market research study |
 
 ## Research
 
@@ -49,7 +49,7 @@ Each item above also has a long-form write-up with problem, data, method, result
 | [Kolux: Designing a Desktop Workspace for Running Parallel AI Coding Agents](projects/kolux-paper.md) | [kolux](projects/kolux.md) | about 4,700 |
 | [Laya: A Local, Reversible Gmail Labeler with Confidence Gates](projects/laya-paper.md) | [laya](projects/laya.md) | about 3,200 |
 | [Vollyio: Measuring an AI Skill Grade and a Market, and Closing the Product](projects/vollyio-paper.md) | [vollyio](projects/vollyio.md) | about 4,400 |
-| [Buying Used PCs by the Numbers: A Deal Tracker and a Five-Report Market Study](hobbies/pc-hardware-refurbishing-paper.md) | [pc-hardware-refurbishing](hobbies/pc-hardware-refurbishing.md) | about 4,400 |
+| [Pricing Used PC Parts by the Numbers: A Price Database and a Five-Report Market Study](hobbies/pc-hardware-refurbishing-paper.md) | [pc-component-price-research](hobbies/pc-hardware-refurbishing.md) | about 4,400 |
 | [What the Construction Trades Struggle With: An Analysis of 68,341 Public Reddit Posts](research/construction-trades-on-reddit-paper.md) | [construction-trades-on-reddit](research/construction-trades-on-reddit.md) | about 4,100 |
 
 ## Recognition

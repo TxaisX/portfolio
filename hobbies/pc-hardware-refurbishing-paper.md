@@ -1,16 +1,16 @@
-# Buying Used PCs by the Numbers: A Deal Tracker and a Five-Report Market Study
+# Pricing Used PC Parts by the Numbers: A Price Database and a Five-Report Market Study
 
-*Independent hobby research · Sacramento, California · September 2026 to present · Txais Xiong*
+*Independent hobby research · Sacramento, California · September 2026 · Txais Xiong*
 
 ## Abstract
 
-In September 2026 I started a hobby of buying used gaming PCs and parts locally, testing them, and reselling them. Before spending anything, I treated the project as a research problem with two parts. The first part is a tracker: an Excel workbook holding a parts database of 127 GPU and CPU models, a deal sheet that returns a BUY, NEGOTIATE or PASS verdict for each local listing (184 listings captured), and a local dashboard page that redraws a few seconds after each save. The second part is a market study: five AI research agents, each with a different question (CPUs, GPUs, platform parts, the resale market, and testing), working under one evidence-tagging rule. I set the questions and the tags, cross-checked the reports against each other, and corrected the errors I found before writing one synthesis. The study found a memory and storage price shock, used graphics cards holding or gaining value, a wave of office PCs after Windows 10 support ended, buyers concentrated under $800, and a gap of about $350 between asking and sold prices on a used RTX 3090. I report no profit figures, because the project records I used show no completed sales. The contribution is a repeatable method for researching a used market before buying into it, plus an honest list of what the evidence could not establish.
+In September 2026 I researched prices for used gaming PCs and parts. This was a data project only: I did not buy, test, repair or resell any hardware. The work had two parts. The first part is a tracker: an Excel workbook holding a parts database of 127 GPU and CPU models, a deal sheet that returns a BUY, NEGOTIATE or PASS verdict for each local listing (184 listings captured), and a local dashboard page that redraws a few seconds after each save. The second part is a market study: five AI research agents, each with a different question (CPUs, GPUs, platform parts, the resale market, and testing), working under one evidence-tagging rule. I set the questions and the tags, cross-checked the reports against each other, and corrected the errors I found before writing one synthesis. The study found a memory and storage price shock, used graphics cards holding or gaining value, a wave of office PCs after Windows 10 support ended, buyers concentrated under $800, and a gap of about $350 between asking and sold prices on a used RTX 3090. I report no profit figures, because I made no purchases or sales. The contribution is a repeatable method for researching prices in a used market, plus an honest list of what the evidence could not establish.
 
 ## 1 Introduction
 
 Reselling used computer hardware looks simple: buy low, test, sell high. In practice a buyer needs to know which parts hold value, which combinations of parts waste money, which sellers' claims are checkable, and what the real selling price is as opposed to the hopeful one. A wrong guess on a single graphics card can erase the margin on several flips.
 
-I wanted to learn that before buying anything. My question had two halves:
+I wanted to see how much of that could be answered with data alone. My question had two halves:
 
 1. **Tooling.** Can I build a small system that turns a pile of local listings into consistent buy, negotiate or pass decisions based on rules I wrote down in advance?
 2. **Evidence.** What does the 2026 used-PC market actually look like, and how much of what I can read about it is solid enough to base a buying rule on?
@@ -19,7 +19,7 @@ I am a data and process analyst, not a hardware engineer, and I do not write cod
 
 ## 2 Background and context
 
-**Used-PC flipping** means buying second-hand machines or parts below their resale value, optionally cleaning or repairing them, and selling at a profit. It is a hobby for me. By my account (project note, 28 September 2026), I ranked it as a hobby rather than an income plan, because I judged it "most likely not viable" as income. That framing matters: the project's value to me is the research discipline and the tooling, not a business case.
+**Used-PC flipping** means buying second-hand machines or parts below their resale value, optionally cleaning or repairing them, and selling at a profit. I studied that market but did not take part in it. In a project note dated 28 September 2026, I judged it "most likely not viable" as income. The project's value to me is the research discipline and the tooling, not a business case.
 
 Four terms recur in this paper.
 
@@ -97,13 +97,13 @@ Every price and rule in the synthesis carries one of these tags. A tag is a stat
 
 **Live dashboard.** A single local page, opened in a browser, that reads the workbook and redraws about three seconds after each Excel save. It loads a small JavaScript library (SheetJS, which reads Excel files in a browser) from the internet once per page load, so it needs a connection.
 
-### 4.4 My buying rules
+### 4.4 The price rules
 
-I set these on 27 September 2026 and they define the PASS boundary:
+I set these on 27 September 2026 and they define the PASS boundary in the tracker. They are written as rules for a buyer, but I have not used them to make a purchase:
 
 - **GPU floor:** an RTX 3080 or better among 30-series cards. The RTX 3060, 3060 Ti and 3070 are excluded. Whether the slower RTX 4060, RTX 5060, Arc B580 and RX 7600 stay allowed was still open when I last recorded the rules.
 - **CPU floor:** Intel 12th generation or Ryzen 5000 series, or newer.
-- **No single parts at market price.** The strategy is underpriced whole PCs that I can test and then sell whole or in parts.
+- **No single parts at market price.** The research favored underpriced whole PCs over single parts.
 - **Do not hold RAM hoping the price rises.** Sell it within weeks.
 - **Be careful with Intel 13th and 14th generation chips.** Buy cheap or skip, because of a known degradation problem (section 6.4).
 
@@ -137,7 +137,7 @@ By my account, the tracker was built by AI sessions working from my specificatio
 
 The dashboard page was tested in Microsoft Edge. By the test record, it produced zero console errors, rendered correctly in light and dark display modes, and did not scroll horizontally at phone width. The records I drew on do not describe how the verdict logic was tested against known listings, so I make no claim about verdict accuracy. This is the largest gap in the tooling half of the project, and I list it again under future work.
 
-The research half has a testing workflow of its own that I wrote into the synthesis for use at purchase time (section 6.5).
+The research half has a hardware testing procedure written into the synthesis (section 6.5). I have not carried it out on real hardware.
 
 ## 6 Results
 
@@ -160,7 +160,7 @@ The GPU report leans on community and vendor sources the most; the market and te
 
 | Finding | Evidence (September 2026 unless noted) | What it means for a reseller |
 |---|---|---|
-| **Memory and storage price shock** | A 32 GB DDR5 kit cost about $80 in mid-2025; the cheapest tracked kit was $429 in late September 2026 (named retailers $379 to $499). DDR4 32 GB moved from $60 to $90 up to $150 to $250. A 1 TB NVMe drive moved from about $45 to about $150 to $215. New manufacturing capacity is not expected before 2027. | RAM and SSDs inside a used PC are worth real money. I price them as separate line items. A listing with "no RAM, no drive" is often a seller who has already pulled the valuable parts. |
+| **Memory and storage price shock** | A 32 GB DDR5 kit cost about $80 in mid-2025; the cheapest tracked kit was $429 in late September 2026 (named retailers $379 to $499). DDR4 32 GB moved from $60 to $90 up to $150 to $250. A 1 TB NVMe drive moved from about $45 to about $150 to $215. New manufacturing capacity is not expected before 2027. | RAM and SSDs inside a used PC are worth real money. They should be priced as separate line items. A listing with "no RAM, no drive" is often a seller who has already pulled the valuable parts. |
 | **Used GPUs hold or gain value** | A used RTX 4090 sold for about $2,300 to $2,500 against a $1,599 launch price. Used RTX 50-series cards sold 17 to 29 percent *above* launch price in tracked data. | Used graphics cards are the most liquid thing to hold, but cheap ones are harder to find. |
 | **Windows 10 end of support** (14 October 2025) | About 240 million PCs affected. Only Intel 8th generation or newer, or Ryzen 2000 or newer, with TPM 2.0, can run Windows 11. | A flood of office PCs, but older units are close to scrap. |
 | **Buyers concentrate under $800** | 44 percent of one resale marketplace's fourth-quarter 2025 PC sales were under $700. $800 is the most-cited price for a build that maxes 1080p. | Start with machines that resell in the middle of the budget band, not at the top. |
@@ -183,9 +183,9 @@ For a used RTX 3090, an aggregator's *asking* price was about $1,287 to $1,411 a
 
 ### 6.5 The testing playbook
 
-The testing report produced a procedure I would use before paying, and a bench procedure after.
+The testing report produced a procedure for a buyer to use before paying, and a bench procedure for after. This is a research output. I have not performed these tests.
 
-- **At the seller, in about 15 minutes:** confirm the parts match the listing with built-in system tools; check the graphics card for fakes; read drive health and power-on hours; run a short load while watching temperatures; test every port; open the case and look for dust, swollen capacitors and melted plugs. Walk away if the seller will not let me boot the machine or plug in a USB stick.
+- **At the seller, in about 15 minutes:** confirm the parts match the listing with built-in system tools; check the graphics card for fakes; read drive health and power-on hours; run a short load while watching temperatures; test every port; open the case and look for dust, swollen capacitors and melted plugs. Walk away if the seller will not let the buyer boot the machine or plug in a USB stick.
 - **At home:** a CPU benchmark within about 10 percent of the reference score, a 30-minute CPU stress test, a graphics benchmark compared with published results, a memory test with zero errors, and a thermal-throttling check.
 - **Refurbishing value, ranked by the sources:** dust cleaning, fan replacement and a fresh Windows installation pay best; a CPU repaste pays moderately; a graphics-card repaste lowers temperatures by 10 to 25 degrees Celsius but barely moves the price; cable management only improves photos. No source quantified the dollar value of any of these steps.
 - **Selling with proof:** a "tested" sheet listing stress-test results, benchmark scores with the version named, memory passes, drive health, what was serviced and known issues, plus a short gameplay clip with an on-screen frame-rate overlay.
@@ -198,29 +198,29 @@ The synthesis ranks GPUs in seven tiers (S down to floor) and CPUs in six, and m
 
 **What worked.** The evidence contract did the most to improve the work. Because every claim carried a tag, the cross-check could be targeted: I checked the HARD claims for fit between reports, discounted ESTIMATE claims, and ran extra spot checks on the figures the buying rules depended on. The asking-versus-sold discovery came from that habit, and it changed how the tracker records prices.
 
-**Why the tracker structure helps.** Separating the parts database from the deal sheet means the rules (floors, line-item pricing, the 1080p label for 8 GB cards) sit in one place and every new listing gets judged the same way. That removes the in-the-moment temptation to talk myself into a deal.
+**Why the tracker structure helps.** Separating the parts database from the deal sheet means the rules (floors, line-item pricing, the 1080p label for 8 GB cards) sit in one place and every new listing gets judged the same way. That keeps one attractive listing from bending the rules.
 
 **Trade-offs.**
 
 - *Speed against depth.* Five parallel agents produced about 20,000 words of reports on a single date (27 September 2026). The cost was shallow coverage in places, such as missing sold prices for several models, and secondary sourcing for the GPU tiers.
-- *Consistency against freshness.* Prices move weekly. The tracker's price lists are a snapshot; the synthesis tells me to check recent sold listings before every offer.
+- *Consistency against freshness.* Prices move weekly. The tracker's price lists are a snapshot; the synthesis says to check recent sold listings before relying on any price.
 - *Local convenience against portability.* The dashboard is a local page that needs a one-time internet load for its library. It is easy to use but not something I would hand to someone else without changes.
 
 ## 8 Limitations and threats to validity
 
-1. **No outcome data.** The project records I used (to late September 2026) show nothing bought. I report no margins, profits or hit rates. Everything here is about method and market evidence, not about whether the rules make money.
+1. **No outcome data.** I bought and sold nothing, so the rules are untested in practice. I report no margins, profits or hit rates. Everything here is about method and market evidence, not about whether the rules make money.
 2. **Margin evidence is thin and second-hand.** The only per-unit figure for the simplest flip model, about $80 to $100 per machine, is community-sourced and tagged CHARACTERISTIC. The part-out figure (15 to 30 percent more than whole, at four to eight times the labor) is a vendor claim. No source gave a margin for repairing broken machines.
 3. **Source access.** Reddit, X and Facebook Marketplace could not be fetched, so community evidence and local listing density are indirect. Local listing volume in Sacramento could not be measured. No source gave days-on-market for used PCs on any platform.
 4. **Secondary sourcing for GPU tiers.** Benchmark-site fetches truncated, so the tier scores come via a paraphrase. I corrected older-card placements from general benchmark history, which is an estimate.
 5. **Unverified items.** Clean sold prices for several chips and cards, whether the AM5 X3D burn-out problem is fully solved, whether tax-refund season lifts demand, and the dollar uplift of any refurbishing step.
 6. **Price volatility.** Every price is for September 2026 and the memory market in particular was moving. The synthesis allows plus or minus 20 percent on its used-price examples.
-7. **Single-operator, single-region.** One person, one metro area. The buying rules reflect my own risk tolerance and local market.
+7. **Single-operator, single-region.** One person, one metro area. The price rules reflect my own judgment and one local market.
 8. **Verification of the tooling.** I did not re-open the workbook for this paper, and the records do not show how the verdict logic was tested against known cases (section 5.3).
 
 ## 9 Future work
 
 - Re-open the workbook and write a small set of made-up listings with known right answers (for example, a listing that includes a too-old CPU, or a listing priced above the sold average) and check that each returns the expected verdict. Record the results.
-- Record real purchases and sales in the tracker, then compare predicted verdicts and sold prices with outcomes, so the rules can be tuned on evidence.
+- Compare the tracker's verdicts with later sold prices for similar listings, so the rules can be tuned on evidence.
 - Put the workbook under version control, so a rebuild cannot silently overwrite a version again.
 - Replace the secondary GPU tier source with the benchmark site's own figures.
 - Decide the open question on 60-class and entry cards, and decide which tracker design to keep.

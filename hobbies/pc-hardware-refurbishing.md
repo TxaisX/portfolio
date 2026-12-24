@@ -1,17 +1,17 @@
-# PC hardware refurbishing
+# PC component price research
 
-**Hobby** · Sacramento · Sept 2026 – present
+**Hobby research** · Sacramento · Sept 2026
 
-📄 **Full research paper:** [Buying Used PCs by the Numbers: A Deal Tracker and a Five-Report Market Study](pc-hardware-refurbishing-paper.md) (about 4,400 words)
+📄 **Full research paper:** [Pricing Used PC Parts by the Numbers: A Price Database and a Five-Report Market Study](pc-hardware-refurbishing-paper.md) (about 4,400 words)
 
-I buy used gaming PCs and parts locally, test and refurbish them, and resell them whole or as parts. Before buying anything, I treated it like any research project: learn the market, write the rules, and build the tracker.
+I scraped and compared prices for used PC parts to learn what they are worth and which ones hold their value. This was a data research project only. I did not buy, repair or resell any hardware.
 
 ## The tracker
 
 - **Parts database:** 127 GPU and CPU models with tier, performance class, and used-market price.
 - **Deal sheet:** each local listing gets a row and a verdict of BUY, NEGOTIATE or PASS, computed from the parts it contains against my price rules. 184 listings tracked.
 - **Live dashboard:** a local web page that reads the spreadsheet and redraws a few seconds after each save.
-- **Buying rules I set:** GPU floor of an RTX 3080 (30-series) or equivalent; CPU floor of Intel 12th gen or Ryzen 5000; avoid paying market price for single parts; sell RAM within weeks instead of holding it.
+- **Price rules I set:** GPU floor of an RTX 3080 (30-series) or equivalent; CPU floor of Intel 12th gen or Ryzen 5000; avoid paying market price for single parts; do not hold RAM hoping the price rises. These are research conclusions; I have not used them to make a purchase.
 
 ## The research
 
